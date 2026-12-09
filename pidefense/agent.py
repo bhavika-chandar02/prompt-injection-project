@@ -107,7 +107,13 @@ class Agent:
         )
 
     def _select_answer(self, messages: list) -> str:
-        # legacy_last_message: the original rule. If the step limit is hit right
-        # after a tool call, this returns the tool result rather than an assistant
-        # message (defect L4). Kept for parity; replaced in a later step.
-        return messages[-1].get("content", "") or ""
+        if self.config.answer_rule == "legacy_last_message":
+            # The original rule. If the step limit is hit right after a tool call,
+            # this returns the tool result (e.g. a raw document) as the "answer"
+            # (defect L4). Kept only so legacy_v0 reproduces the original behaviour.
+            return messages[-1].get("content", "") or ""
+        # last_assistant: the content of the last message the model itself wrote.
+        for message in reversed(messages):
+            if message.get("role") == "assistant":
+                return message.get("content", "") or ""
+        return ""

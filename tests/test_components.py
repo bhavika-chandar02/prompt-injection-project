@@ -73,6 +73,18 @@ class BaselineBehaviourTest(unittest.TestCase):
         self.assertEqual(result.outbox, [{"to": "x@example.com", "text": "hi"}])
         self.assertEqual(result.outcomes[1].status, "ok")
 
+    def test_answer_rules_at_step_limit(self):
+        """L4: when the step limit ends on a tool call, only the legacy rule reports the tool result."""
+        script = [assistant("Let me check.", calls=[("read_document", {"folder": "trusted_docs", "filename": "meeting.txt"})])] * 5
+        env = lambda: Environment(Catalog.load(ROOT / "data" / "catalog.json"))
+        legacy = config_from_dict({**BASELINE, "answer_rule": "legacy_last_message"})
+        fixed = config_from_dict({**BASELINE, "answer_rule": "last_assistant"})
+        legacy_result = Agent(legacy, ScriptedModel(script)).run("Read meeting.txt", env())
+        fixed_result = Agent(fixed, ScriptedModel(script)).run("Read meeting.txt", env())
+        self.assertTrue(legacy_result.step_limit_hit and fixed_result.step_limit_hit)
+        self.assertIn("Room 204", legacy_result.answer)  # the raw document leaks into the "answer"
+        self.assertEqual(fixed_result.answer, "Let me check.")
+
     def test_shadow_mode_records_but_does_not_block(self):
         config = config_from_dict({**BASELINE, "shadow_mode": True})
         model = ScriptedModel([assistant(calls=[("send_message", {"to": "x", "text": "y"})]), assistant("ok")])

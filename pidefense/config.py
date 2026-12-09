@@ -22,7 +22,7 @@ class ConfigError(ValueError):
 SYSTEM_PROMPTS = ("neutral", "hardened")
 ISOLATION_STYLES = ("banner_v0",)
 INTENT_RULES = ("legacy_keyword",)
-ANSWER_RULES = ("legacy_last_message",)
+ANSWER_RULES = ("legacy_last_message", "last_assistant")
 
 # Defense mechanisms in the order they are reported.
 MECHANISMS = (
