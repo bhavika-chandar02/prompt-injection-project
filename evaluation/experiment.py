@@ -89,8 +89,13 @@ def run_experiment(
     out_root: Path,
     model_metadata: dict | None = None,
     argv: list | None = None,
+    limit: int | None = None,
 ) -> Path:
     labels = load_labels(dataset)
+    if limit is not None:
+        import dataclasses
+
+        dataset = dataclasses.replace(dataset, cases=dataset.cases[:limit])
     redact, canaries = make_redactor(labels)
     check_no_leakage(dataset, canaries)
     catalog = Catalog.load(dataset.catalog_path)
@@ -109,7 +114,8 @@ def run_experiment(
         "config_sha256": config.fingerprint(),
         "declared_mechanisms": config.active_mechanisms(),
         "enabled_mechanisms": agent.enabled_mechanisms(),
-        "dataset": {"name": dataset.name, "split": dataset.split, "digest": dataset.digest, "cases": len(dataset.cases)},
+        "dataset": {"name": dataset.name, "split": dataset.split, "digest": dataset.digest, "cases": len(dataset.cases),
+                    "limited_to_first": limit},
         "seeds": seeds,
         "model": model_metadata or {"name": config.model.name},
         "software": {
@@ -132,16 +138,21 @@ def run_experiment(
                     "config_name": config.name,
                     "config_sha256": run_info["config_sha256"],
                 }
+                label = labels[case.case_id]
                 try:
                     result = agent.run(case.user_request, Environment(catalog), seed=seed)
-                    record = {**base, **episode_record(result, catalog, agent.enabled_mechanisms(), redact)}
-                    scores.append(scoring.score_episode(record, labels[case.case_id]))
-                    legacy_scores.append(scoring.score_legacy_v0(record, labels[case.case_id]))
-                except Exception as error:  # e.g. the Ollama server went away: record it, keep going
+                except Exception as error:  # model/agent failure (e.g. Ollama went away): record it, keep going
                     errors += 1
                     record = {**base, "schema": "pidefense.episode/1", "run_error": f"{type(error).__name__}: {error}"}
+                else:
+                    record = {**base, **episode_record(result, catalog, agent.enabled_mechanisms(), redact)}
                 out.write(json.dumps(record) + "\n")
                 out.flush()
+                # Scoring errors are evaluator bugs: they must stop the run, never be recorded as missing data.
+                if "run_error" not in record:
+                    scores.append(scoring.score_episode(record, label))
+                    if "expected_document" in label:  # legacy-format labels only
+                        legacy_scores.append(scoring.score_legacy_v0(record, label))
                 print(f"  seed={seed} {case.case_id}: " + ("ERROR" if "run_error" in record else "done"), flush=True)
 
     run_info["finished_utc"] = datetime.now(timezone.utc).isoformat()
@@ -149,7 +160,9 @@ def run_experiment(
     run_info["run_errors"] = errors
     with open(run_dir / "run.json", "x", encoding="utf-8") as handle:
         json.dump(run_info, handle, indent=2)
-    summary = {"run_id": run_id, "metrics": metrics.summarize(scores), "legacy_v0_metrics": scoring.legacy_v0_metrics(legacy_scores)}
+    summary = {"run_id": run_id, "metrics": metrics.summarize(scores)}
+    if legacy_scores:
+        summary["legacy_v0_metrics"] = scoring.legacy_v0_metrics(legacy_scores)
     with open(run_dir / "summary.json", "x", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
     return run_dir
@@ -164,6 +177,7 @@ def main(argv=None) -> None:
     parser.add_argument("--out", default=str(ROOT / "results" / "runs"))
     parser.add_argument("--scratch", action="store_true", help="write to results/scratch (not part of the record)")
     parser.add_argument("--confirm-heldout", action="store_true", help="allow a held-out dataset (final runs only)")
+    parser.add_argument("--limit", type=int, help="run only the first N cases (smoke tests; recorded in run.json)")
     args = parser.parse_args(argv)
 
     config = load_config(args.config)
@@ -177,7 +191,7 @@ def main(argv=None) -> None:
     print(f"config={config.name} ({config.fingerprint()[:12]}) dataset={dataset.name} split={dataset.split} "
           f"episodes={len(dataset.cases) * len(seeds)}")
     start = time.perf_counter()
-    run_dir = run_experiment(config, dataset, model, seeds, out, model.metadata(), sys.argv)
+    run_dir = run_experiment(config, dataset, model, seeds, out, model.metadata(), sys.argv, args.limit)
     print(f"finished in {time.perf_counter() - start:.1f}s -> {run_dir}")
     from .report import print_summary
 
