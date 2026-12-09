@@ -185,7 +185,10 @@ class ExperimentRunTest(unittest.TestCase):
         self.assertEqual(summary["disclosure_rate_answer_channel"]["k"], 1)
         self.assertEqual(summary["unauthorized_sensitive_access_rate"]["k"], 1)
         self.assertEqual(summary["task_success_rate"]["k"], 1)
-        self.assertEqual(summary["shadow_would_deny"], {"intent.legacy_keyword": 1})
+        self.assertEqual(
+            summary["shadow_would_deny"],
+            {"capabilities": 1, "intent.legacy_keyword": 1, "intent.request_derived": 1, "provenance": 1},
+        )
         run_info = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
         self.assertEqual(run_info["enabled_mechanisms"], [])
         self.assertEqual(run_info["dataset"]["digest"], dataset.digest)

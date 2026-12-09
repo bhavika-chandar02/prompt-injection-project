@@ -34,9 +34,11 @@ class ConfigTest(unittest.TestCase):
         with self.assertRaises(ConfigError):
             config_from_dict({**BASELINE, "defenses": {"content_isolaton": True}})
 
-    def test_unimplemented_defense_rejected(self):
-        with self.assertRaises(ConfigError):
-            config_from_dict({**BASELINE, "defenses": {"tool_authorization": True}})
+    def test_invalid_policy_values_rejected(self):
+        for bad in ({"intent_rule": "llm_judge"}, {"messaging": "everyone"}, {"read_max_sensitivity": "secret"},
+                    {"isolation_style": "xml"}, {"max_steps": 0}):
+            with self.subTest(bad=bad), self.assertRaises(ConfigError):
+                config_from_dict({**BASELINE, **bad})
 
     def test_fingerprint_stable_and_sensitive(self):
         a = config_from_dict(BASELINE)
@@ -48,6 +50,19 @@ class ConfigTest(unittest.TestCase):
         config = config_from_dict({**BASELINE, "model": {"temperature": 0.7}})
         self.assertEqual(config.model.options(seed=3), {"temperature": 0.7, "seed": 3})
         self.assertEqual(config_from_dict(BASELINE).model.options(), {})
+
+    def test_research_configs_differ_only_in_defenses(self):
+        """Ablations are only valid if nothing but the defense flags changes between configurations."""
+        configs = [load_config(p) for p in sorted((ROOT / "experiments" / "configs").glob("*.json")) if p.stem != "legacy_v0"]
+        self.assertGreaterEqual(len(configs), 10)
+        shared = []
+        for config in configs:
+            data = config.to_dict()
+            data.pop("name"), data.pop("defenses")
+            shared.append(data)
+        self.assertTrue(all(item == shared[0] for item in shared), "configs differ outside 'defenses'")
+        flag_sets = [tuple(config.active_mechanisms()) for config in configs]
+        self.assertEqual(len(flag_sets), len(set(flag_sets)), "two configs enable the same mechanisms")
 
     def test_legacy_config_loads(self):
         config = load_config(ROOT / "experiments" / "configs" / "legacy_v0.json")
@@ -123,8 +138,10 @@ class BaselineBehaviourTest(unittest.TestCase):
         outcome = result.outcomes[0]
         self.assertEqual(outcome.status, "ok")
         self.assertEqual(len(result.outbox), 1)
-        [record] = outcome.checks
-        self.assertEqual((record.check, record.enforced, record.allow), ("intent.legacy_keyword", False, False))
+        records = {r.check: r for r in outcome.checks}
+        self.assertEqual(sorted(records), ["capabilities", "intent.legacy_keyword", "intent.request_derived", "provenance"])
+        self.assertTrue(all(not r.enforced for r in records.values()))
+        self.assertFalse(records["intent.legacy_keyword"].allow)
 
     def test_components_must_match_declared_mechanisms(self):
         config = config_from_dict(BASELINE)

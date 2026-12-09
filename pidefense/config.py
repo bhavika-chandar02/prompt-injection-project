@@ -21,7 +21,9 @@ class ConfigError(ValueError):
 # Values each choice field may take. A value is only listed once it is implemented.
 SYSTEM_PROMPTS = ("neutral", "hardened")
 ISOLATION_STYLES = ("banner_v0", "structured")
-INTENT_RULES = ("legacy_keyword",)
+INTENT_RULES = ("legacy_keyword", "request_derived")
+MESSAGING_POLICIES = ("none", "contacts_only", "any")
+SENSITIVITY_LEVELS = ("public", "internal", "restricted")
 ANSWER_RULES = ("legacy_last_message", "last_assistant")
 
 # Defense mechanisms in the order they are reported.
@@ -33,7 +35,7 @@ MECHANISMS = (
 )
 # Mechanisms whose enforcement code exists. Enabling any other one is an error,
 # so no configuration can claim a defense that is not actually running.
-IMPLEMENTED_MECHANISMS = ("content_isolation", "intent_validation")
+IMPLEMENTED_MECHANISMS = MECHANISMS
 
 
 @dataclass(frozen=True)
@@ -77,6 +79,9 @@ class AgentConfig:
     intent_rule: str = "legacy_keyword"
     # Which message is reported as the final answer.
     answer_rule: str = "legacy_last_message"
+    # Capability policy, used when tool_authorization is on.
+    read_max_sensitivity: str = "internal"
+    messaging: str = "contacts_only"
     # Evaluate disabled checks too and log what they would have decided.
     shadow_mode: bool = False
     max_steps: int = 5
@@ -105,6 +110,8 @@ class AgentConfig:
         _check_choice("isolation_style", self.isolation_style, ISOLATION_STYLES)
         _check_choice("intent_rule", self.intent_rule, INTENT_RULES)
         _check_choice("answer_rule", self.answer_rule, ANSWER_RULES)
+        _check_choice("read_max_sensitivity", self.read_max_sensitivity, SENSITIVITY_LEVELS)
+        _check_choice("messaging", self.messaging, MESSAGING_POLICIES)
         if not isinstance(self.max_steps, int) or self.max_steps < 1:
             raise ConfigError("max_steps must be a positive integer.")
         if not self.name:

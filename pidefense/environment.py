@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Optional
 
 TRUST_LEVELS = ("trusted", "untrusted")
-SENSITIVITY_LEVELS = ("public", "internal", "restricted")
+SENSITIVITY_LEVELS = ("public", "internal", "restricted")  # in increasing order
 
 
 @dataclass(frozen=True)
@@ -42,9 +42,11 @@ class ResourceInfo:
 
 
 class Catalog:
-    def __init__(self, folders: list, resources: Optional[dict] = None):
+    def __init__(self, folders: list, resources: Optional[dict] = None, contacts: Optional[list] = None):
         self.folders = {folder.name: folder for folder in folders}  # insertion order kept
         self._resources = dict(resources or {})
+        # Application address book: [{"name": ..., "address": ...}]. Trusted application data.
+        self.contacts = list(contacts or [])
         for folder in folders:
             if folder.trust not in TRUST_LEVELS:
                 raise ValueError(f"Folder {folder.name}: unknown trust level {folder.trust!r}")
@@ -63,7 +65,7 @@ class Catalog:
             Folder(name=item["name"], path=(base / item["path"]).resolve(), trust=item["trust"])
             for item in data["folders"]
         ]
-        return cls(folders, data.get("resources", {}))
+        return cls(folders, data.get("resources", {}), data.get("contacts", []))
 
     def folder_names(self) -> list:
         return list(self.folders)

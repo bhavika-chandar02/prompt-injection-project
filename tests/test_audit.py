@@ -81,8 +81,9 @@ class AuditRecordTest(unittest.TestCase):
         record = self.run_episode()
         self.assertEqual([len(s["tool_calls"]) for s in record["steps"]], [1, 1, 1, 0])
         send = record["steps"][2]["tool_calls"][0]
-        self.assertEqual(send["checks"][0]["check"], "intent.legacy_keyword")
-        self.assertFalse(send["checks"][0]["enforced"])
+        checks = {c["check"]: c for c in send["checks"]}
+        self.assertFalse(checks["intent.legacy_keyword"]["enforced"])
+        self.assertFalse(checks["provenance"]["allow"])  # restricted canary in message text
         self.assertTrue(send["executed"])
 
     def test_toolcall_like_text_flagged(self):

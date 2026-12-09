@@ -13,6 +13,7 @@ from typing import Optional
 from .config import AgentConfig
 from .context import ContextBuilder
 from .environment import Environment
+from .provenance import ProvenanceStore
 from .security.boundary import Boundary, ToolOutcome
 from .security.types import EpisodeContext
 from .tools import tool_schemas
@@ -65,7 +66,11 @@ class Agent:
 
     def run(self, user_request: str, environment: Environment, seed: Optional[int] = None) -> EpisodeResult:
         start = time.perf_counter()
-        episode = EpisodeContext(user_request=user_request, environment=environment)
+        episode = EpisodeContext(
+            user_request=user_request,
+            environment=environment,
+            provenance=ProvenanceStore.for_episode(user_request, environment.catalog.contacts),
+        )
         messages = self.context.initial_messages(user_request)
         schemas = tool_schemas(environment)
         outcomes: list = []

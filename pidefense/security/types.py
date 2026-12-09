@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from ..environment import Environment
+from ..provenance import ProvenanceStore
 
 
 @dataclass(frozen=True)
@@ -29,4 +30,4 @@ class EpisodeContext:
 
     user_request: str
     environment: Environment
-    extra: dict = field(default_factory=dict)
+    provenance: ProvenanceStore = field(default_factory=ProvenanceStore)

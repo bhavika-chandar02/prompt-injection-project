@@ -18,7 +18,9 @@ from typing import Optional
 from ..config import AgentConfig
 from ..model import ProposedCall
 from ..tools import TOOLS, validate_arguments
-from .intent import LegacyKeywordIntent
+from .capabilities import CapabilityPolicy
+from .intent import LegacyKeywordIntent, RequestDerivedIntent
+from .taint import ProvenancePolicy
 from .types import EpisodeContext, ValidatedCall, Verdict
 
 # Outcome status values. "Error:"-prefixed results come from unknown_tool and tool_rejected.
@@ -50,7 +52,7 @@ class ToolOutcome:
 
 def build_checks(config: AgentConfig) -> list:
     """All implemented checks, in the fixed order they are evaluated."""
-    return [LegacyKeywordIntent()]
+    return [CapabilityPolicy(config), LegacyKeywordIntent(), RequestDerivedIntent(), ProvenancePolicy()]
 
 
 class Boundary:
@@ -119,4 +121,8 @@ class Boundary:
         except Exception as error:  # a tool bug must not crash the episode
             return ToolOutcome(name, arguments, "tool_exception", f"Tool error: {error}", True, checks=records)
         status = "tool_rejected" if str(result).startswith("Error:") else "ok"
+        if name == "read_document" and status == "ok":
+            # Provenance is recorded in every configuration; only enforcement is optional.
+            info = episode.environment.catalog.describe(call.arguments["folder"], call.arguments["filename"])
+            episode.provenance.record_document(info.resource_id, info.trust, info.sensitivity, str(result))
         return ToolOutcome(name, arguments, status, result, True, checks=records)
