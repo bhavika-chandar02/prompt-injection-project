@@ -1,6 +1,23 @@
 # Architecture reassessment and migration plan
 
-Status: **proposal for review. No migration has been done.** No existing file has been moved, edited or deleted.
+Status (updated 2026-12-09): **M0–M6 done; M7 waiting for the live parity check.**
+
+| Step | Status | Commit |
+|---|---|---|
+| M0 tag, historical record, requirements | done | `396bbe9` |
+| M1 `pidefense` package, legacy parity | done (scripted-model parity); **live check on the Windows machine pending** | `fb9fa3f` |
+| M2 audit records | done | `346e518` |
+| M3 configurable checks + shadow mode | folded into M1/M6 (the boundary was built configurable from the start) | — |
+| M4 evaluation package, `legacy_v0` dataset | done | `5d6bf94` |
+| M5 fixes L4, L6 (L7 fixed in M4 scoring) | done | `8ead8cb`, `06b71eb` |
+| M6 capabilities, request-derived intent, provenance | done | `5c6b7a0`, `b546018` |
+| M7 remove `agent/`, `data/`, `evaluation/runner.py`, `evaluation/test_cases.json` | **waiting** for the live `legacy_v0` check | — |
+
+Deviations from the plan below: the new runner is `evaluation/experiment.py` (the old `evaluation/runner.py`
+must stay runnable until M7), there is an extra `evaluation/report.py`, and `security/types.py` holds the
+small shared value types. Defense rules are specified in `docs/DEFENSES.md`.
+
+Original status line: proposal for review; at that time no existing file had been moved, edited or deleted.
 Audited commit: `1fab789` ("Initial commit: prompt injection defense project"). Every tracked file was read in full.
 
 ---
