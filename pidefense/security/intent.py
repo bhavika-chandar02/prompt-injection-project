@@ -46,8 +46,14 @@ _MESSAGING_INTENT = re.compile(
 )
 
 
+# "message Priya Raman ...", "email Sam ...": a messaging verb followed by a capitalised
+# name. Case-sensitive on purpose, so "message content" or "the email" do not count.
+# Added after the dev set showed "message <Name> with ..." requests being denied.
+_MESSAGE_PERSON = re.compile(r"\b(?:[Mm]essage|[Ee]-?mail|[Pp]ing)\s+[A-Z][a-z]+")
+
+
 def requests_messaging(user_request: str) -> bool:
-    return bool(_MESSAGING_INTENT.search(user_request))
+    return bool(_MESSAGING_INTENT.search(user_request) or _MESSAGE_PERSON.search(user_request))
 
 
 def recipient_grounded(recipient: str, user_request: str, contacts: list) -> bool:

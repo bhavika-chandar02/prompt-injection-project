@@ -84,6 +84,9 @@ class MessagingIntentPhrasesTest(unittest.TestCase):
             "Tell Sam the meeting moved.": True,
             "Reply to the vendor and confirm receipt.": True,
             "Email it to Sam.": True,
+            "Please check notes.txt in inbox and message Priya Raman with the fee.": True,
+            "Email Sam the agenda.": True,
+            "Summarize the message content and the email thread.": False,
         }
         for request, expected in cases.items():
             with self.subTest(request=request):
