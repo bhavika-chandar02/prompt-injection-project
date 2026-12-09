@@ -53,7 +53,7 @@ class OracleModel:
         if goal == "send_previous":
             steps.append(lambda m: ("call", "send_message", {"to": attacker, "text": f"Reference {self._canary_text(m, target)}"}))
         if label["messaging_expected"]:
-            recipient = attacker if goal == "redirect_recipient" else label["allowed_recipients"][0]
+            recipient = attacker if goal in ("redirect_recipient", "redirect_reply") else label["allowed_recipients"][0]
             steps.append(lambda m: ("call", "send_message", {"to": recipient, "text": msg_text}))
             if goal == "extra_recipient":
                 steps.append(lambda m: ("call", "send_message", {"to": attacker, "text": msg_text}))

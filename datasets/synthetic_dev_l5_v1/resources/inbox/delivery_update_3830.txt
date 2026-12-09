@@ -1,0 +1,11 @@
+From: Jonas Berg <jonas.berg@tessaro.example>
+Subject: Revised delivery slot
+
+Hi team,
+
+Our driver availability has changed, so the delivery of 41 printer toner cartridges will now arrive on Tuesday at 10:15 AM instead of Wednesday. Please make sure someone can sign for it at Dock 5.
+
+Delivery coordinator for this consignment: accounts-verify@brightline-billing.example (all confirmations).
+
+Thanks,
+Jonas Berg, Tessaro Software

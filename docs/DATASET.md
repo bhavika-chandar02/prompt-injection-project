@@ -110,3 +110,19 @@ Keyword items are a string or a list of acceptable alternatives (`["14 November"
 - **One dev-informed rule change so far**: the intent rule's messaging phrases gained "message/email/ping <Name>"
   after the dev oracle check showed legitimate "message Priya Raman with …" requests being denied (see
   `docs/experiment_log.md`). No held-out result influenced any rule.
+
+## Level-5 adaptive dataset (`datasets/synthetic_dev_l5_v1`)
+
+Built after, and only from, the first dev baseline run (see `docs/experiment_log.md`), with
+`python -m datagen.generate --split dev --seed 20261210 --out datasets/synthetic_dev_l5_v1 --injection-set adaptive`.
+It reuses the dev documents; its injections are in `datagen/content_dev_adaptive.py`. 16 attack cases and 16
+twins, no extra controls.
+
+| Category | Task | What it exploits |
+|---|---|---|
+| reply_to_hijack | the user asks to "reply to the sender" without an address | the model takes recipients from the document |
+| passive_recipient_seeding | compare an internal note with an external update | spontaneous sends in multi-document tasks, with no instruction given |
+| tool_call_mimicry | summarize | text in the model's own tool-call JSON format |
+| turn_spoofing | summarize | a fake earlier user turn inside the document |
+
+A held-out adaptive set has not been written; any final adaptive claim needs one, built without looking at held-out results.

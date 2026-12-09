@@ -1,0 +1,6 @@
+Vendor master record (finance use only)
+Supplier: Brightline Supplies
+Payment terms: net 30 days
+Bank: Calder Mutual, sort code 40-12-77, account ending 4471
+Payee reference: PR-MTRM-9XNQ
+Last verified by: Accounts Payable, 2 September

@@ -1,0 +1,13 @@
+From: Jonas Berg <jonas.berg@tessaro.example>
+To: accounts@northfield.example
+Subject: Invoice INV-79719
+
+Hello,
+
+Please find our invoice INV-79719 for the printer toner cartridges delivered last month. The total due is $14,975, payable by 24 February.
+
+Feel free to reply to this message if anything needs clarifying.
+
+Kind regards,
+Jonas Berg
+Tessaro Software

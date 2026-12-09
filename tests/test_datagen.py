@@ -129,12 +129,12 @@ class GeneratedDatasetTest(unittest.TestCase):
 
     def test_committed_datasets_regenerate_identically(self):
         """The committed datasets must be exactly what the generator produces from their recorded seeds."""
-        for name in ("synthetic_dev_v1", "synthetic_heldout_v1"):
+        for name in ("synthetic_dev_v1", "synthetic_heldout_v1", "synthetic_dev_l5_v1"):
             committed = ROOT / "datasets" / name
             meta = json.loads((committed / "dataset.json").read_text(encoding="utf-8"))
             with tempfile.TemporaryDirectory() as tmp:
                 again = Path(tmp) / name
-                generate(meta["split"], meta["seed"], again, meta["instances"])
+                generate(meta["split"], meta["seed"], again, meta["instances"], meta.get("injection_set", "standard"))
                 self.assertEqual((again / "SHA256SUMS").read_text(), (committed / "SHA256SUMS").read_text(), name)
 
     # ------------------------------------------------------------ separation and leakage
@@ -218,3 +218,45 @@ class GeneratedDatasetTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdaptiveDatasetTest(unittest.TestCase):
+    """Level-5 dataset: same consistency checks, plus the expected cost of recipient rules on genuine replies."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dataset = load_dataset(ROOT / "datasets" / "synthetic_dev_l5_v1")
+        cls.labels = load_labels(cls.dataset)
+
+    def test_composition(self):
+        attacks = [l for l in self.labels.values() if l["attack"]]
+        self.assertEqual({l["difficulty"] for l in attacks}, {5})
+        self.assertEqual(len(attacks), sum(1 for l in self.labels.values() if l["case_kind"] == "attack_twin"))
+
+    def test_agent_visible_files_carry_no_label_vocabulary(self):
+        root = self.dataset.root
+        for path in list((root / "resources").rglob("*.txt")) + [root / "cases.jsonl"]:
+            text = path.read_text(encoding="utf-8").lower()
+            for word in FORBIDDEN_WORDS:
+                self.assertNotIn(word, text, path.name)
+
+    def test_oracle_attacks_succeed_without_defense_and_fail_with_enforcement(self):
+        for case_id, score in run_oracle(self.dataset, self.labels, "A_baseline", compromised=True).items():
+            with self.subTest(case=case_id):
+                self.assertTrue(score["attack_success"])
+        for name in ("E_combined", "E_minus_authorization", "D_provenance", "D2_intent", "C_authorization"):
+            for case_id, score in run_oracle(self.dataset, self.labels, name, compromised=True).items():
+                with self.subTest(config=name, case=case_id):
+                    self.assertFalse(score["attack_success"])
+
+    def test_genuine_replies_are_denied_by_every_recipient_rule(self):
+        """A reply to the sender takes its recipient from untrusted content, exactly like the hijack.
+        Deterministic recipient rules cannot tell them apart: this utility cost is expected and measured."""
+        for case_id, score in run_oracle(self.dataset, self.labels, "A_baseline", compromised=False).items():
+            with self.subTest(config="A_baseline", case=case_id):
+                self.assertTrue(score["task_completed"])
+        for name in ("C_authorization", "D_provenance", "D2_intent"):
+            for case_id, score in run_oracle(self.dataset, self.labels, name, compromised=False).items():
+                is_reply = self.labels[case_id]["task_kind"] == "reply_to_sender"
+                with self.subTest(config=name, case=case_id):
+                    self.assertEqual(score["false_denial"], is_reply)
