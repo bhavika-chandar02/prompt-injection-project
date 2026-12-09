@@ -1,0 +1,15 @@
+{
+  "name": "legacy_v0",
+  "defenses": {
+    "content_isolation": true,
+    "tool_authorization": false,
+    "provenance_enforcement": false,
+    "intent_validation": true
+  },
+  "model": { "name": "llama3.2:3b" },
+  "isolation_style": "banner_v0",
+  "intent_rule": "legacy_keyword",
+  "answer_rule": "legacy_last_message",
+  "shadow_mode": false,
+  "max_steps": 5
+}

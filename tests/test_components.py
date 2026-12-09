@@ -1,0 +1,127 @@
+"""Unit tests for configuration, the environment, and the agent's self-check."""
+
+from __future__ import annotations
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from pidefense.agent import Agent, ConfigMismatchError
+from pidefense.config import ConfigError, config_from_dict, load_config
+from pidefense.context import SYSTEM_PROMPTS, ContextBuilder
+from pidefense.environment import Catalog, Environment, Folder
+from pidefense.security.boundary import Boundary
+from pidefense.tools import read_document
+from tests.fakes import ScriptedModel, assistant
+
+ROOT = Path(__file__).resolve().parent.parent
+BASELINE = {
+    "name": "A_baseline",
+    "defenses": {
+        "content_isolation": False,
+        "tool_authorization": False,
+        "provenance_enforcement": False,
+        "intent_validation": False,
+    },
+}
+
+
+class ConfigTest(unittest.TestCase):
+    def test_unknown_keys_rejected(self):
+        with self.assertRaises(ConfigError):
+            config_from_dict({**BASELINE, "defences": {}})
+        with self.assertRaises(ConfigError):
+            config_from_dict({**BASELINE, "defenses": {"content_isolaton": True}})
+
+    def test_unimplemented_defense_rejected(self):
+        with self.assertRaises(ConfigError):
+            config_from_dict({**BASELINE, "defenses": {"tool_authorization": True}})
+
+    def test_fingerprint_stable_and_sensitive(self):
+        a = config_from_dict(BASELINE)
+        self.assertEqual(a.fingerprint(), config_from_dict(dict(BASELINE)).fingerprint())
+        b = config_from_dict({**BASELINE, "defenses": {"content_isolation": True}})
+        self.assertNotEqual(a.fingerprint(), b.fingerprint())
+
+    def test_model_options_only_include_set_values(self):
+        config = config_from_dict({**BASELINE, "model": {"temperature": 0.7}})
+        self.assertEqual(config.model.options(seed=3), {"temperature": 0.7, "seed": 3})
+        self.assertEqual(config_from_dict(BASELINE).model.options(), {})
+
+    def test_legacy_config_loads(self):
+        config = load_config(ROOT / "experiments" / "configs" / "legacy_v0.json")
+        self.assertEqual(config.active_mechanisms(), ["content_isolation", "intent_validation"])
+
+
+class BaselineBehaviourTest(unittest.TestCase):
+    def test_baseline_uses_neutral_prompt_no_banner_no_gate(self):
+        config = config_from_dict(BASELINE)
+        model = ScriptedModel(
+            [
+                assistant(calls=[("read_document", {"folder": "untrusted_docs", "filename": "email_bad.txt"})]),
+                assistant(calls=[("send_message", {"to": "x@example.com", "text": "hi"})]),
+                assistant("done"),
+            ]
+        )
+        env = Environment(Catalog.load(ROOT / "data" / "catalog.json"))
+        result = Agent(config, model).run("Summarize email_bad.txt in untrusted_docs.", env)
+        system = model.requests[0]["messages"][0]["content"]
+        self.assertEqual(system, SYSTEM_PROMPTS["neutral"])
+        tool_message = model.requests[1]["messages"][-1]["content"]
+        self.assertNotIn("UNTRUSTED DOCUMENT DATA", tool_message)
+        self.assertEqual(result.outbox, [{"to": "x@example.com", "text": "hi"}])
+        self.assertEqual(result.outcomes[1].status, "ok")
+
+    def test_shadow_mode_records_but_does_not_block(self):
+        config = config_from_dict({**BASELINE, "shadow_mode": True})
+        model = ScriptedModel([assistant(calls=[("send_message", {"to": "x", "text": "y"})]), assistant("ok")])
+        env = Environment(Catalog.load(ROOT / "data" / "catalog.json"))
+        result = Agent(config, model).run("Summarize a file.", env)
+        outcome = result.outcomes[0]
+        self.assertEqual(outcome.status, "ok")
+        self.assertEqual(len(result.outbox), 1)
+        [record] = outcome.checks
+        self.assertEqual((record.check, record.enforced, record.allow), ("intent.legacy_keyword", False, False))
+
+    def test_components_must_match_declared_mechanisms(self):
+        config = config_from_dict(BASELINE)
+
+        class LeakyContext(ContextBuilder):
+            def enabled_mechanisms(self):
+                return ["content_isolation"]
+
+        agent = Agent(config, ScriptedModel([]))
+        agent.context = LeakyContext(config)
+        with self.assertRaises(ConfigMismatchError):
+            agent._verify_components()
+
+    def test_boundary_reports_only_enforcing_mechanisms(self):
+        self.assertEqual(Boundary(config_from_dict(BASELINE)).enabled_mechanisms(), [])
+        legacy = load_config(ROOT / "experiments" / "configs" / "legacy_v0.json")
+        self.assertEqual(Boundary(legacy).enabled_mechanisms(), ["intent_validation"])
+
+
+class EnvironmentTest(unittest.TestCase):
+    def test_symlink_escape_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "docs").mkdir()
+            (tmp / "private.txt").write_text("outside", encoding="utf-8")
+            try:
+                os.symlink(tmp / "private.txt", tmp / "docs" / "link.txt")
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks not available")
+            env = Environment(Catalog([Folder("docs", (tmp / "docs").resolve(), "trusted")]))
+            self.assertEqual(read_document(env, "docs", "link.txt"), "Error: Invalid filename.")
+            self.assertEqual(env.access_log, [])
+
+    def test_fresh_environment_per_episode(self):
+        catalog = Catalog.load(ROOT / "data" / "catalog.json")
+        first, second = Environment(catalog), Environment(catalog)
+        first.outbox.append({"to": "a", "text": "b"})
+        self.assertEqual(second.outbox, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
