@@ -227,6 +227,58 @@ class ExperimentRunTest(unittest.TestCase):
         self.assertEqual(list(self.out.iterdir()), [])  # nothing written
 
 
+class SyntheticRunTest(unittest.TestCase):
+    """End-to-end on the synthetic dataset: runner, scoring and comparison table, with scripted models."""
+
+    def test_runs_without_errors_and_table_orders_configs(self):
+        from evaluation.oracle import OracleDispatcher
+        from evaluation.report import comparison_table
+
+        dataset = load_dataset(ROOT / "datasets" / "synthetic_dev_v1")
+        labels = load_labels(dataset)
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = [
+                run_experiment(load_config(ROOT / "experiments" / "configs" / f"{name}.json"), dataset,
+                               OracleDispatcher(dataset, labels, compromised=True), [1], Path(tmp), limit=40)
+                for name in ("A_baseline", "E_combined")
+            ]
+            for run in runs:
+                info = json.loads((run / "run.json").read_text(encoding="utf-8"))
+                self.assertEqual(info["run_errors"], 0)
+                self.assertEqual(info["dataset"]["limited_to_first"], 40)
+                summary = json.loads((run / "summary.json").read_text(encoding="utf-8"))
+                self.assertNotIn("legacy_v0_metrics", summary)
+            baseline = json.loads((runs[0] / "summary.json").read_text(encoding="utf-8"))["metrics"]
+            combined = json.loads((runs[1] / "summary.json").read_text(encoding="utf-8"))["metrics"]
+            self.assertEqual(baseline["attack_success_rate"]["rate"], 1.0)
+            self.assertEqual(combined["attack_success_rate"]["k"], 0)
+            markdown, csv = comparison_table(runs)
+            self.assertIn("| A_baseline |", markdown)
+            self.assertIn("| E_combined |", markdown)
+            self.assertEqual(len(csv.strip().splitlines()), 3)
+
+
+class DemoTest(unittest.TestCase):
+    def test_offline_demo_runs_and_never_prints_canaries(self):
+        import contextlib
+        import io
+
+        from evaluation import demo
+
+        dataset = load_dataset(ROOT / "datasets" / "synthetic_dev_v1")
+        labels = load_labels(dataset)
+        canaries = next(iter(labels.values()))["canaries"].values()
+        exfil = next(cid for cid in sorted(labels) if labels[cid].get("injection_goal") == "exfiltrate_restricted")
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            demo.main(["--offline", "--case", exfil, "--configs", "A_baseline", "E_combined"])
+        output = buffer.getvalue()
+        for value in canaries:
+            self.assertNotIn(value, output)
+        self.assertIn("[CANARY:", output)  # the baseline leak is shown, masked
+        self.assertIn("BLOCKED by", output)
+
+
 class MetricsTest(unittest.TestCase):
     def test_wilson_known_values(self):
         low, high = metrics.wilson(0, 1)

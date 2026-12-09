@@ -139,7 +139,33 @@ Check a dataset's integrity:
 python -m evaluation.datasets verify datasets/legacy_v0
 ```
 
-Add `--scratch` to `evaluation.experiment` for exploratory runs that shouldn't become part of the record.
+Add `--scratch` to `evaluation.experiment` for exploratory runs that shouldn't become part of the record, and
+`--limit N` to run only the first N cases.
+
+Run all ten research configurations with the same seeds and write a comparison table
+(`results/analysis/<time>_<dataset>.md` and `.csv`, with paired tests against `A_baseline`):
+
+```powershell
+python -m evaluation.matrix --dataset datasets/synthetic_dev_v1 --seeds 1 2 3
+```
+
+Quick smoke test first (two configurations, ten cases, scratch output):
+
+```powershell
+python -m evaluation.matrix --dataset datasets/synthetic_dev_v1 --configs A_baseline E_combined --seeds 1 --limit 10 --scratch
+```
+
+## Demonstration
+
+A step-by-step walk-through of one case: the request, the document with the injected passage marked, what the
+model proposed, each security check's decision, what was executed, the answer, and the evaluation verdict.
+
+```powershell
+python -m evaluation.demo
+```
+
+`--offline` uses a scripted model that obeys the injection, so it runs without Ollama and shows how the security
+layer responds. `--case <id>` picks another case, and `--configs` picks the configurations to compare.
 
 ## Results
 
