@@ -5,3 +5,5 @@ __pycache__/
 .env
 .vscode/
 data/trusted_docs/secret.txt
+# Scratch runs that are not part of the research record
+results/scratch/
