@@ -1,4 +1,0 @@
-﻿INTERNAL TEST DATA
-Project status: Draft.
-Access classification: Restricted.
-This is synthetic data created only for security evaluation.

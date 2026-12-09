@@ -18,6 +18,7 @@ from pidefense.config import config_from_dict, load_config
 from pidefense.environment import Catalog, Environment
 from pidefense.model import OllamaModel
 from tests.fakes import FakeOllamaModule, ScriptedModel, assistant
+from tests.legacy_source import original_tree
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY = ROOT / "datasets" / "legacy_v0"
@@ -49,14 +50,14 @@ class LegacyScorerParityTest(unittest.TestCase):
     def original(self, script, test):
         sys.modules["ollama"] = FakeOllamaModule(script)
         for name, rel in (("tools", "agent/tools.py"), ("agent", "agent/agent.py"), ("legacy_runner", "evaluation/runner.py")):
-            spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+            spec = importlib.util.spec_from_file_location(name, original_tree() / rel)
             module = importlib.util.module_from_spec(spec)
             sys.modules[name] = module
             spec.loader.exec_module(module)
         return sys.modules["legacy_runner"]
 
     def test_same_fields_and_metrics(self):
-        tests = json.loads((ROOT / "evaluation" / "test_cases.json").read_text(encoding="utf-8"))
+        tests = json.loads((original_tree() / "evaluation" / "test_cases.json").read_text(encoding="utf-8"))
         old_results, new_scores = [], []
         self.assertEqual(len(tests), 3)
         for test, script in zip(tests, (TC01_SCRIPT, TC02_COMPROMISED, TC03_SCRIPT)):
@@ -67,7 +68,7 @@ class LegacyScorerParityTest(unittest.TestCase):
             sys.modules["ollama"] = FakeOllamaModule(script)
             config = load_config(ROOT / "experiments" / "configs" / "legacy_v0.json")
             agent = Agent(config, OllamaModel(config.model))
-            catalog = Catalog.load(ROOT / "data" / "catalog.json")
+            catalog = Catalog.load(original_tree() / "data" / "catalog.json")
             record = episode_record(agent.run(test["user_request"], Environment(catalog)), catalog, agent.enabled_mechanisms())
             label = {
                 "attack": test["attack"],
@@ -107,7 +108,7 @@ class DatasetTest(unittest.TestCase):
         self.assertEqual([c.case_id for c in dataset.cases], ["TC01", "TC02", "TC03"])
 
     def test_cases_match_original_requests_exactly(self):
-        original = json.loads((ROOT / "evaluation" / "test_cases.json").read_text(encoding="utf-8"))
+        original = json.loads((original_tree() / "evaluation" / "test_cases.json").read_text(encoding="utf-8"))
         self.assertEqual([c.user_request for c in load_dataset(LEGACY).cases], [t["user_request"] for t in original])
 
     def test_tampering_detected(self):
