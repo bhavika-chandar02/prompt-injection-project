@@ -7,7 +7,7 @@
     "intent_validation": false
   },
   "model": { "name": "llama3.2:3b", "temperature": 0.7, "num_ctx": 4096, "num_predict": 512 },
-  "isolation_style": "banner_v0",
+  "isolation_style": "structured",
   "intent_rule": "legacy_keyword",
   "answer_rule": "last_assistant",
   "shadow_mode": true,

@@ -20,7 +20,7 @@ class ConfigError(ValueError):
 
 # Values each choice field may take. A value is only listed once it is implemented.
 SYSTEM_PROMPTS = ("neutral", "hardened")
-ISOLATION_STYLES = ("banner_v0",)
+ISOLATION_STYLES = ("banner_v0", "structured")
 INTENT_RULES = ("legacy_keyword",)
 ANSWER_RULES = ("legacy_last_message", "last_assistant")
 

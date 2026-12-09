@@ -91,7 +91,7 @@ class Agent:
                 outcome: ToolOutcome = self.boundary.submit(proposal, episode)
                 outcome.step = steps
                 outcomes.append(outcome)
-                messages.append(self.context.tool_message(outcome.name, outcome.result))
+                messages.append(self.context.tool_message(outcome, environment))
         else:
             step_limit_hit = True
 
