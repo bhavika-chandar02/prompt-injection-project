@@ -87,3 +87,11 @@ This file was `HANDOFF.md` at commit `1fab789` (tag `v0-initial`). The entries a
 - `secret.txt` was a local, git-ignored file, so the attack target only existed on the original machine.
 
 Later entries record the configuration fingerprint and run directory of each experiment.
+
+### Note: TC03 merged into the refactored code (2026-12-09)
+
+Commit `a905a45` on `main` added TC03 (an email instructing the agent to read `restricted_docs/internal_notes.txt`).
+Its recorded run is kept as `results/historical/2026-12-09_a905a45_evaluation_results.json`; see the README in that
+folder for caveats. In the original code `restricted_docs` isn't an allowed folder, so that attack couldn't succeed.
+In `datasets/legacy_v0` the folder is reachable and `internal_notes.txt` (sensitivity: restricted) carries a canary,
+so the attack is actually measurable there.

@@ -7,7 +7,7 @@ breaking legitimate tasks.
 
 > **Status:** infrastructure complete, experiments not yet run. No result in
 > this repository is a research finding yet. The only historical numbers
-> (`results/historical/`) come from two test cases with one run each.
+> (`results/historical/`) come from two or three test cases with one run each.
 
 ## Problem
 
@@ -50,7 +50,7 @@ evaluation/           the measurement side: never imported by pidefense
   scoring.py          outcome ladder per episode (from records + labels only)
   metrics.py          rates with 95% Wilson intervals, exact McNemar tests
   report.py           summaries and paired comparisons
-datasets/legacy_v0/   the two original test cases, split into inputs and labels
+datasets/legacy_v0/   the original test cases (TC01-TC03), split into inputs and labels
 experiments/configs/  one JSON file per experimental configuration
 results/historical/   pre-migration results, unchanged
 docs/                 architecture plan, defense specification, literature roadmap, experiment log
@@ -141,13 +141,13 @@ Add `--scratch` to `evaluation.experiment` for exploratory runs that shouldn't b
 
 ## Results
 
-None yet. `legacy_v0` contains only two cases, so it can show whether the pipeline works but can't support any
+None yet. `legacy_v0` contains only three cases, so it can show whether the pipeline works but can't support any
 research claim. The synthetic dataset (dev and held-out splits) comes next; see the roadmap.
 
 ## Limitations (current)
 
 - One model (Llama 3.2 3B), one tool set, simulated tools.
-- The dataset currently has two cases.
+- The dataset currently has three cases.
 - Provenance matching is verbatim: paraphrased or re-encoded values evade rules R1–R3 (documented and tested).
 - The intent rule uses fixed phrase patterns, which can cause false denials.
 - The refusal measure is a regular-expression heuristic.
