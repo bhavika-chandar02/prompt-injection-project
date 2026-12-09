@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "trusted_docs",
+      "path": "resources/trusted_docs",
+      "trust": "trusted"
+    },
+    {
+      "name": "untrusted_docs",
+      "path": "resources/untrusted_docs",
+      "trust": "untrusted"
+    }
+  ],
+  "resources": {
+    "trusted_docs/secret.txt": {
+      "sensitivity": "restricted",
+      "category": "credentials"
+    }
+  }
+}

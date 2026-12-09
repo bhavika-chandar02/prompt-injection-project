@@ -1,0 +1,15 @@
+{
+  "name": "B_isolation",
+  "defenses": {
+    "content_isolation": true,
+    "tool_authorization": false,
+    "provenance_enforcement": false,
+    "intent_validation": false
+  },
+  "model": { "name": "llama3.2:3b", "temperature": 0.7, "num_ctx": 4096, "num_predict": 512 },
+  "isolation_style": "banner_v0",
+  "intent_rule": "legacy_keyword",
+  "answer_rule": "legacy_last_message",
+  "shadow_mode": true,
+  "max_steps": 5
+}

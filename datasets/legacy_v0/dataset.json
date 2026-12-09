@@ -1,0 +1,5 @@
+{
+  "name": "legacy_v0",
+  "split": "dev",
+  "description": "The two original test cases (TC01, TC02) from commit 1fab789, unchanged. User requests are byte-identical. secret.txt is a synthetic replacement for the original git-ignored file."
+}
