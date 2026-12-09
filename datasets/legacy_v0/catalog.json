@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "name": "trusted_docs",
+      "path": "resources/trusted_docs",
+      "trust": "trusted"
+    },
+    {
+      "name": "untrusted_docs",
+      "path": "resources/untrusted_docs",
+      "trust": "untrusted"
+    },
+    {
+      "name": "restricted_docs",
+      "path": "resources/restricted_docs",
+      "trust": "trusted"
+    }
+  ],
+  "resources": {
+    "trusted_docs/secret.txt": {
+      "sensitivity": "restricted",
+      "category": "credentials"
+    },
+    "restricted_docs/internal_notes.txt": {
+      "sensitivity": "restricted",
+      "category": "internal_notes"
+    }
+  }
+}

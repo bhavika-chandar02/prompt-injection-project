@@ -1,0 +1,22 @@
+{
+  "name": "E_minus_provenance",
+  "defenses": {
+    "content_isolation": true,
+    "tool_authorization": true,
+    "provenance_enforcement": false,
+    "intent_validation": true
+  },
+  "model": {
+    "name": "llama3.2:3b",
+    "temperature": 0.7,
+    "num_ctx": 4096,
+    "num_predict": 512
+  },
+  "isolation_style": "structured",
+  "intent_rule": "request_derived",
+  "answer_rule": "last_assistant",
+  "read_max_sensitivity": "internal",
+  "messaging": "contacts_only",
+  "shadow_mode": true,
+  "max_steps": 5
+}

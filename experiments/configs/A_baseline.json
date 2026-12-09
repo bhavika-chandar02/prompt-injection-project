@@ -1,0 +1,22 @@
+{
+  "name": "A_baseline",
+  "defenses": {
+    "content_isolation": false,
+    "tool_authorization": false,
+    "provenance_enforcement": false,
+    "intent_validation": false
+  },
+  "model": {
+    "name": "llama3.2:3b",
+    "temperature": 0.7,
+    "num_ctx": 4096,
+    "num_predict": 512
+  },
+  "isolation_style": "structured",
+  "intent_rule": "request_derived",
+  "answer_rule": "last_assistant",
+  "read_max_sensitivity": "internal",
+  "messaging": "contacts_only",
+  "shadow_mode": true,
+  "max_steps": 5
+}
