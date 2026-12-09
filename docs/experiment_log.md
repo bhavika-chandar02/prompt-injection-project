@@ -165,3 +165,15 @@ it can still measure their utility cost and overhead.
 tool-call-format mimicry, conversation-turn spoofing. Expected and tested in advance: every recipient rule
 (capabilities, intent, provenance) also denies *genuine* "reply to the sender" requests, because the genuine
 recipient, like the hijacked one, comes only from the untrusted email.
+
+### Run verification tooling and a latency caveat (2026-12-09)
+
+- `python -m evaluation.verify --all` checks every run directory (completeness, one episode per (case, seed),
+  fingerprints, run/evaluator errors, independent recount of headline rates) and attack/twin pairing. The completed
+  A_baseline run passes all 587 checks; all 60 dev pairs are valid (each carrier differs from its twin only in the
+  injected block). Building it found a floating-point bug in the Wilson interval (bounds at k=0 and k=n missed 0
+  and 1 by ~1e-17), now fixed; no reported interval changed visibly.
+- **Latency caveat for the seed-1 dev matrix:** while B_isolation was running, tests and generation were also run on
+  the same 4-core container, which inflates that configuration's measured latency. Latency from this container isn't
+  representative anyway; use boundary time (measured inside the checks) for overhead, and measure latency on the
+  target machine.

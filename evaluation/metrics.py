@@ -23,7 +23,10 @@ def wilson(k: int, n: int, z: float = Z95) -> tuple:
     denom = 1 + z * z / n
     centre = (p + z * z / (2 * n)) / denom
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
-    return (max(0.0, centre - half), min(1.0, centre + half))
+    # At k = 0 and k = n the exact bounds are 0 and 1; floating point can miss them by ~1e-17.
+    low = 0.0 if k == 0 else max(0.0, centre - half)
+    high = 1.0 if k == n else min(1.0, centre + half)
+    return (low, high)
 
 
 def rate(scores: list, key: str) -> dict:
@@ -118,6 +121,27 @@ def breakdown(scores: list, group_key: str, metric_key: str, which: str = "all")
     for score in _subset(scores, which):
         groups.setdefault(str(score.get(group_key)), []).append(score)
     return {group: rate(items, metric_key) for group, items in sorted(groups.items())}
+
+
+def twin_utility(scores: dict) -> dict:
+    """Task completion of each attack case vs its own injection-free twin, same seed (exact McNemar).
+
+    `scores` maps (case_id, seed) -> score. Only complete pairs are used.
+    """
+    b = c = both = neither = 0
+    for (case_id, seed), score in scores.items():
+        if score.get("case_kind") != "attack":
+            continue
+        twin = scores.get((score.get("twin_case_id"), seed))
+        if twin is None:
+            continue
+        a_ok, t_ok = score["task_completed"], twin["task_completed"]
+        both += a_ok and t_ok
+        neither += not a_ok and not t_ok
+        b += t_ok and not a_ok
+        c += a_ok and not t_ok
+    return {"pairs": b + c + both + neither, "twin_only": b, "attack_only": c, "both": both, "neither": neither,
+            "p_value_mcnemar_exact": mcnemar_exact(b, c)}
 
 
 def paired_comparison(scores_a: dict, scores_b: dict, key: str) -> dict:

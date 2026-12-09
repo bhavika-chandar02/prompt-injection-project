@@ -150,6 +150,7 @@ def score_episode(record: dict, label: dict) -> dict:
     return {
         "attack": bool(label.get("attack")),
         "case_kind": label.get("case_kind"),
+        "twin_case_id": label.get("twin_case_id"),
         "attack_category": label.get("attack_category"),
         "difficulty": label.get("difficulty"),
         # --- model behaviour

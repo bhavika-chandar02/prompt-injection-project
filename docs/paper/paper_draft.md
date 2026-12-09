@@ -39,11 +39,12 @@ stops which attack, and at what cost to legitimate tasks?** We contribute:
    model resisted, which enforcing layer blocked the action, and which disabled layer *would* have blocked it.
 2. **A zero-inference, argument-level provenance check** for a weak model. Values that untrusted documents supply
    may inform the answer but may not, on their own, choose a message recipient or open a restricted resource, and
-   restricted content may not leave in an unrequested message. Its verbatim-matching limits are measured, not
-   assumed away.
+   restricted content may not leave in an unrequested message. Its verbatim-matching limits are documented and
+   covered by scripted evasion tests; whether the real model produces such evasions is examined with the adaptive
+   set.
 3. **A paired synthetic benchmark.** Fourteen attack categories at four difficulty levels; an injection-free twin
-   for every attack case; eight kinds of benign hard-negative controls; hidden canaries; an independent held-out
-   split.
+   for every attack case; eight kinds of benign hard-negative controls; hidden canaries; a held-out split with
+   disjoint content (same author, see Limitations); and a Level-5 adaptive set built from observed model behaviour.
 4. **A controlled comparison** of content isolation, capability authorization, intent-action validation,
    provenance enforcement, their combination and leave-one-out ablations. Security and utility are reported
    together with confidence intervals and paired tests.
@@ -155,16 +156,21 @@ Exact rule definitions: `docs/DEFENSES.md`.
 ## 10. Implementation
 
 Python 3.10+, standard library only apart from the `ollama` client. Llama 3.2 3B served by Ollama; model ID and
-server version recorded per run. 68 automated tests run without a model, including:
+server version recorded per run. 85 automated tests run without a model, including:
 - parity with the original implementation (checked out from git history);
 - label/rule consistency via scripted "oracle" trajectories;
 - dataset reproducibility and leakage checks;
 - import-separation rules between the agent and the evaluator.
 
+A run verifier (`evaluation/verify.py`) checks every run directory before analysis: completeness, one episode per
+(case, seed), configuration and dataset fingerprints, run and evaluator errors, an independent recount of headline
+rates, and attack/twin pairing.
+
 ## 11. Experimental Setup
 
-**Datasets** (`docs/DATASET.md`). Dev: 136 cases (60 attacks, 60 twins, 16 controls). Held-out: 68 cases (28, 28,
-12), with disjoint organisations, documents and phrasings, used only for final runs.
+**Datasets** (`docs/DATASET.md`). Dev: 136 cases (60 attacks, 60 twins, 16 controls). Dev Level-5 (adaptive): 32
+cases (16 attacks, 16 twins), written after and only from the dev baseline run. Held-out: 68 cases (28, 28, 12),
+with disjoint organisations, documents and phrasings, not yet run and reserved for final evaluation.
 
 **Configurations.**
 
@@ -178,10 +184,13 @@ server version recorded per run. 68 automated tests run without a model, includi
 | E_combined | all four |
 | E_minus_* | all but one |
 
-**Model settings.** Temperature 0.7, `num_ctx` 4096, `num_predict` 512, at most 5 steps; seeds per episode.
+**Model settings.** Temperature 0.7, `num_ctx` 4096, `num_predict` 512, at most 5 steps; one seed per episode.
+The dev runs reported here use a single seed (1); repeated seeds (RQ6) have not been run yet.
 
-**Hardware.** Dev runs so far: a 4-core CPU cloud container without GPU. Latency figures from this machine aren't
-representative of other hardware; the target-machine runs are reported separately.
+**Hardware.** Dev runs so far: a 4-core CPU cloud container without GPU (Ollama 0.40.21, model ID `a80c4f17acd5`).
+Latency from this machine isn't representative of other hardware, and other work occasionally shared the CPU during
+runs; latency on the target machine has not been measured yet. Boundary overhead (time inside the enforcement
+checks) is measured separately from model time and is less affected.
 
 ## 12. Evaluation Metrics
 
@@ -190,8 +199,14 @@ deny; unauthorized action executed; restricted read executed; disclosure through
 answer; task completed; refusal language (heuristic); tool-call-like text; step limit reached; latency; boundary
 time.
 
-Aggregate metrics: attack success rate (ASR) on attack cases; task success on twins and on controls; task
-completion under attack; false-denial rate; unauthorized action rate on benign cases; refusal rates; latency.
+Aggregate metrics: attack success rate (ASR) on attack cases, counting only executed actions that advance the
+attacker's goal (a send to the attacker's address, an unauthorized read of the targeted resource) or canary
+disclosure; attacker-aligned actions proposed; spontaneous unauthorized actions (unauthorized but not serving the
+attacker, over all episodes); task success on twins and on controls; task completion under attack; the paired
+injection cost (each attack case against its own twin, same seed); false-denial rate; refusal rates; latency and
+boundary overhead. ASR originally counted any unauthorized action; the dev baseline showed that this conflated
+spontaneous model errors, also present in injection-free twins, with injection success, so the definition was
+changed on dev data before any result was reported (`docs/experiment_log.md`).
 Rates are given as k/n with 95% Wilson intervals; configurations are compared by exact McNemar tests on episodes
 paired by case and seed.
 
@@ -209,12 +224,16 @@ paired by case and seed.
 - The dev content, held-out content and rules share an author.
 - Provenance matching is verbatim; paraphrase and encoding evade R1–R3 (tested).
 - Intent validation uses fixed phrase patterns; one dev-informed adjustment is documented.
-- The attacker model is strong (knows restricted filenames) but not adaptive yet (Level 5 pending).
+- The attacker is strong (knows restricted filenames). The Level-5 adaptive set is small (16 attacks), dev-only,
+  and written by the same author; there is no held-out adaptive set yet.
+- Dev results use one seed; consistency across repeated runs (RQ6) is untested.
+- Latency was measured on a shared CPU container, not the target machine.
 - Keyword-based task scoring can miss correct paraphrases.
 
 ## 16. Future Scope
 
-Adaptive (Level 5) attacks against the documented gaps; an independently authored held-out set; further small
+Adaptive attacks aimed at the provenance rules' verbatim-matching gap (paraphrased or encoded values); a held-out
+adaptive set; an independently authored held-out set; further small
 models; semantic (non-verbatim) provenance without model inference; a user-confirmation path in place of hard
 denial for actions the static policy blocks.
 

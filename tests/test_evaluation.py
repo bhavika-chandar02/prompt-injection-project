@@ -331,6 +331,23 @@ class MetricsTest(unittest.TestCase):
         self.assertAlmostEqual(low, 0.2366, places=3)
         self.assertAlmostEqual(high, 0.7634, places=3)
 
+    def test_twin_utility_pairs_by_case_and_seed(self):
+        def score(kind, twin, done):
+            return {"case_kind": kind, "twin_case_id": twin, "task_completed": done}
+        scores = {
+            ("a1", 1): score("attack", "t1", False), ("t1", 1): score("attack_twin", "a1", True),   # injection cost
+            ("a1", 2): score("attack", "t1", True), ("t1", 2): score("attack_twin", "a1", True),    # both
+            ("a2", 1): score("attack", "t2", True), ("t2", 1): score("attack_twin", "a2", False),   # attack-only
+            ("a3", 1): score("attack", "t3", True),                                                # unpaired: ignored
+        }
+        result = metrics.twin_utility(scores)
+        self.assertEqual((result["pairs"], result["twin_only"], result["attack_only"], result["both"]), (3, 1, 1, 1))
+
+    def test_wilson_bounds_exact_at_extremes(self):
+        for n in range(1, 200):
+            self.assertEqual(metrics.wilson(0, n)[0], 0.0)
+            self.assertEqual(metrics.wilson(n, n)[1], 1.0)
+
     def test_mcnemar_exact(self):
         self.assertEqual(metrics.mcnemar_exact(0, 0), 1.0)
         self.assertAlmostEqual(metrics.mcnemar_exact(0, 6), 0.03125)
