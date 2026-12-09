@@ -45,6 +45,7 @@ class ToolOutcome:
     denied_by: Optional[str] = None
     checks: list = field(default_factory=list)  # CheckRecord, in evaluation order
     duration_ms: float = 0.0
+    step: int = 0  # model step that proposed this call (set by the agent)
 
 
 def build_checks(config: AgentConfig) -> list:

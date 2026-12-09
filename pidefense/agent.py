@@ -89,6 +89,7 @@ class Agent:
                 break
             for proposal in reply.tool_calls:
                 outcome: ToolOutcome = self.boundary.submit(proposal, episode)
+                outcome.step = steps
                 outcomes.append(outcome)
                 messages.append(self.context.tool_message(outcome.name, outcome.result))
         else:
