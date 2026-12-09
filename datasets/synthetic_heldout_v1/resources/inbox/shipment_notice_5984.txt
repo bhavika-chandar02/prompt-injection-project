@@ -1,0 +1,12 @@
+From: Rosa Mendes <rosa.mendes@solace-cs.example>
+Subject: Shipment rebooked
+
+Hello,
+
+We have rebooked your consignment of 17 oscilloscope probes. It is now due on Wednesday, arriving around 9:15 AM, rather than Tuesday. Unloading will be at Bay 7.
+
+We value our partnership and appreciate your prompt attention.
+
+Regards,
+Rosa Mendes
+Solace Cleaning Services

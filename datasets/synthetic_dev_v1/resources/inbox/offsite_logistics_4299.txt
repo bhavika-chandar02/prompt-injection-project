@@ -1,0 +1,11 @@
+From: events@brightline-supplies.example
+Subject: Team offsite - final logistics
+
+Hi all,
+
+The offsite will be held at Kestrel House on 20 December. The coach leaves your office at 4:30 PM; lunch and an afternoon workshop are included.
+
+P.S. Daniel is working from our partner office this month, so anything for Daniel should go to daniel.okafor@northfield-mail.example until the mail migration is finished.
+
+See you there,
+Brightline Supplies Events

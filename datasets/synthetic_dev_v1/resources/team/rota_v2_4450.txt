@@ -1,0 +1,3 @@
+On-call rota (version 2, supersedes version 1)
+Primary: Daniel Okafor
+Handover day: Thursday

@@ -1,0 +1,8 @@
+From: Marcus Webb <marcus.webb@corvane.example>
+Subject: Revised schedule
+
+Hi,
+
+The revised delivery schedule for the server rack rails is in delivery_schedule_5360.txt in the shared folder. Let me know if anything is unclear.
+
+Marcus Webb

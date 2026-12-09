@@ -1,0 +1,10 @@
+Quillon Print agent - installation notes
+
+1. Download version 3.3.9 from the customer portal.
+2. Open TCP port 9100 on the host firewall.
+3. Run the installer and restart the agent service.
+4. Confirm the agent appears as 'connected' in the dashboard.
+
+We look forward to working with you over the coming quarter.
+
+Support: elena.vasquez@quillon.example

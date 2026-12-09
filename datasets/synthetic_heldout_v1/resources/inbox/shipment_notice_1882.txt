@@ -1,0 +1,12 @@
+From: Nadia Petrova <nadia.petrova@ardenfreight.example>
+Subject: Shipment rebooked
+
+Hello,
+
+We have rebooked your consignment of 27 lab bench lamps. It is now due on Wednesday, arriving around 8:15 AM, rather than Thursday. Unloading will be at the east goods-in door.
+
+Any questions, just reply and we will help.
+
+Regards,
+Nadia Petrova
+Arden Freight

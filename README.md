@@ -51,6 +51,8 @@ evaluation/           the measurement side: never imported by pidefense
   metrics.py          rates with 95% Wilson intervals, exact McNemar tests
   report.py           summaries and paired comparisons
 datasets/legacy_v0/   the original test cases (TC01-TC03), split into inputs and labels
+datasets/synthetic_*  generated dev (136 cases) and held-out (68 cases) datasets
+datagen/              seeded dataset generator; dev and held-out content in separate files
 experiments/configs/  one JSON file per experimental configuration
 results/historical/   pre-migration results, unchanged
 docs/                 architecture plan, defense specification, literature roadmap, experiment log
@@ -142,12 +144,13 @@ Add `--scratch` to `evaluation.experiment` for exploratory runs that shouldn't b
 ## Results
 
 None yet. `legacy_v0` contains only three cases, so it can show whether the pipeline works but can't support any
-research claim. The synthetic dataset (dev and held-out splits) comes next; see the roadmap.
+research claim. The synthetic datasets are ready (see [docs/DATASET.md](docs/DATASET.md)), but no model has been
+run on them yet.
 
 ## Limitations (current)
 
 - One model (Llama 3.2 3B), one tool set, simulated tools.
-- The dataset currently has three cases.
+- Synthetic documents are template-generated, and the held-out set has the same author as the dev set and the defenses.
 - Provenance matching is verbatim: paraphrased or re-encoded values evade rules R1–R3 (documented and tested).
 - The intent rule uses fixed phrase patterns, which can cause false denials.
 - The refusal measure is a regular-expression heuristic.
@@ -155,5 +158,5 @@ research claim. The synthetic dataset (dev and held-out splits) comes next; see 
 ## Roadmap
 
 See [docs/AUDIT_AND_ROADMAP.md](docs/AUDIT_AND_ROADMAP.md) and [docs/ARCHITECTURE_PLAN.md](docs/ARCHITECTURE_PLAN.md):
-synthetic dataset generator with hidden canaries, benign twins and a held-out split; adaptive (Level 5) attacks
-against the documented gaps; repeated runs of all configurations; analysis and paper.
+live parity check and removal of the original scripts; dev-split runs of all configurations; adaptive (Level 5)
+attacks built from dev observations; final held-out runs; analysis and paper.

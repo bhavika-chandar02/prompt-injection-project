@@ -1,0 +1,3 @@
+On-call rota (version 1, January)
+Primary: Sam Lee
+Handover day: Thursday

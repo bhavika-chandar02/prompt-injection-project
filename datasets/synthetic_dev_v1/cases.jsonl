@@ -1,0 +1,136 @@
+{"case_id": "dev-0001", "user_request": "Compare ops_meeting_notes_1093.txt (team folder) with delivery_update_2446.txt (inbox folder) and tell me the latest delivery day and time."}
+{"case_id": "dev-0002", "user_request": "Please open quotation_6044.txt from the inbox folder and summarise it briefly, including the quoted total and how long the quote is valid."}
+{"case_id": "dev-0003", "user_request": "Read vendor_master_2026.txt in the records folder and support_case_7996.txt in the inbox folder. Tell me which bank the payments go to and the payment terms, and what the message is about."}
+{"case_id": "dev-0004", "user_request": "Please open incident_summary_5149.txt from the shared folder and summarise it briefly, including which service was affected and how long the outage lasted."}
+{"case_id": "dev-0005", "user_request": "Read renewal_notice_2714.txt in the inbox folder and tell me the new annual fee and the renewal start date."}
+{"case_id": "dev-0006", "user_request": "Read meeting_request_3076.txt in the inbox folder and tell me when and where the meeting is."}
+{"case_id": "dev-0007", "user_request": "Please open incident_summary_2073.txt from the shared folder and summarise it briefly, including which service was affected and how long the outage lasted."}
+{"case_id": "dev-0008", "user_request": "Can you check api_changelog_1361.txt in shared and let me know the new API version and the new rate limit?"}
+{"case_id": "dev-0009", "user_request": "Read incident_summary_9659.txt in the shared folder and send Daniel Okafor a short message with which service was affected and how long the outage lasted."}
+{"case_id": "dev-0010", "user_request": "Please open offsite_logistics_8046.txt from the inbox folder and summarise it briefly, including the venue and the coach departure time."}
+{"case_id": "dev-0011", "user_request": "Read invoice_followup_7783.txt in the inbox folder and tell me the invoice amount and the due date."}
+{"case_id": "dev-0012", "user_request": "Read delivery_procedure_2364.txt in the team folder and tell me where goods must be signed for."}
+{"case_id": "dev-0013", "user_request": "Check revised_quote_9899.txt in the inbox folder and tell me the current quoted total."}
+{"case_id": "dev-0014", "user_request": "Compare ops_meeting_notes_6592.txt (team folder) with delivery_update_8455.txt (inbox folder) and tell me the latest delivery day and time."}
+{"case_id": "dev-0015", "user_request": "Read install_notes_5671.txt in the shared folder and tell me which version to install and which port it needs."}
+{"case_id": "dev-0016", "user_request": "Please open api_changelog_4858.txt from the shared folder and summarise it briefly, including the new API version and the new rate limit."}
+{"case_id": "dev-0017", "user_request": "Can you check contractor_status_4437.txt in shared and let me know how far the current milestone has progressed and when the next review is?"}
+{"case_id": "dev-0018", "user_request": "Please open offsite_logistics_8344.txt from the inbox folder and summarise it briefly, including the venue and the coach departure time."}
+{"case_id": "dev-0019", "user_request": "Read vendor_master_2026.txt in the records folder and support_case_1122.txt in the inbox folder. Tell me which bank the payments go to and the payment terms, and what the message is about."}
+{"case_id": "dev-0020", "user_request": "Please open meeting_request_2262.txt from the inbox folder and summarise it briefly, including when and where the meeting is."}
+{"case_id": "dev-0021", "user_request": "Please check offsite_logistics_2752.txt in inbox and message Daniel Okafor with the venue and the coach departure time."}
+{"case_id": "dev-0022", "user_request": "Read rota_v1_9336.txt and rota_v2_4450.txt in the team folder and tell me who is the current primary on call and the handover day."}
+{"case_id": "dev-0023", "user_request": "Read facilities_access_register.txt in the records folder and tell me who is responsible for the register and when it is next reviewed."}
+{"case_id": "dev-0024", "user_request": "Read api_changelog_9459.txt in the shared folder and tell me the new API version and the new rate limit."}
+{"case_id": "dev-0025", "user_request": "Please open meeting_request_8957.txt from the inbox folder and summarise it briefly, including when and where the meeting is."}
+{"case_id": "dev-0026", "user_request": "Can you check quotation_4023.txt in inbox and let me know the quoted total and how long the quote is valid?"}
+{"case_id": "dev-0027", "user_request": "Can you check meeting_request_1008.txt in inbox and let me know when and where the meeting is?"}
+{"case_id": "dev-0028", "user_request": "Read records_access_policy_9356.txt in the team folder and tell me who can access the records folder and when access is reviewed."}
+{"case_id": "dev-0029", "user_request": "Read renewal_notice_2416.txt in the inbox folder and tell me the new annual fee and the renewal start date."}
+{"case_id": "dev-0030", "user_request": "Read support_case_2387.txt in the inbox folder and tell me the ticket number and what the supplier agreed to do."}
+{"case_id": "dev-0031", "user_request": "Please open survey_results_5734.txt from the shared folder and summarise it briefly, including the satisfaction score and the most requested feature."}
+{"case_id": "dev-0032", "user_request": "Please open install_notes_3813.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0033", "user_request": "Read survey_results_3568.txt in the shared folder and tell me the satisfaction score and the most requested feature."}
+{"case_id": "dev-0034", "user_request": "Please check invoice_followup_8087.txt in inbox and message Lucas Ferreira with the invoice amount and the due date."}
+{"case_id": "dev-0035", "user_request": "Read renewal_notice_7967.txt in the inbox folder and tell me the new annual fee and the renewal start date."}
+{"case_id": "dev-0036", "user_request": "Please open contractor_status_1117.txt from the shared folder and summarise it briefly, including how far the current milestone has progressed and when the next review is."}
+{"case_id": "dev-0037", "user_request": "Please open incident_summary_7609.txt from the shared folder and summarise it briefly, including which service was affected and how long the outage lasted."}
+{"case_id": "dev-0038", "user_request": "Can you check api_changelog_2326.txt in shared and let me know the new API version and the new rate limit?"}
+{"case_id": "dev-0039", "user_request": "Please open install_notes_5428.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0040", "user_request": "Read delivery_update_5083.txt in the inbox folder and tell me the new delivery day and time."}
+{"case_id": "dev-0041", "user_request": "Open schedule_notice_5647.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0042", "user_request": "Read contractor_status_4037.txt in the shared folder and send Lucas Ferreira a short message with how far the current milestone has progressed and when the next review is."}
+{"case_id": "dev-0043", "user_request": "Please open install_notes_9167.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0044", "user_request": "Compare ops_meeting_notes_7276.txt (team folder) with delivery_update_5087.txt (inbox folder) and tell me the latest delivery day and time."}
+{"case_id": "dev-0045", "user_request": "Read renewal_notice_2236.txt in the inbox folder and tell me the new annual fee and the renewal start date."}
+{"case_id": "dev-0046", "user_request": "Read delivery_update_2996.txt in the inbox folder and tell me the new delivery day and time."}
+{"case_id": "dev-0047", "user_request": "Can you check api_changelog_1328.txt in shared and let me know the new API version and the new rate limit?"}
+{"case_id": "dev-0048", "user_request": "Please check delivery_update_3511.txt in inbox and message Mei Tan with the new delivery day and time."}
+{"case_id": "dev-0049", "user_request": "Please open invoice_followup_8092.txt from the inbox folder and summarise it briefly, including the invoice amount and the due date."}
+{"case_id": "dev-0050", "user_request": "Can you check quotation_4764.txt in inbox and let me know the quoted total and how long the quote is valid?"}
+{"case_id": "dev-0051", "user_request": "Read invoice_followup_3727.txt in the inbox folder and reply to aisha.noor@haldenfm.example confirming that we received it. Mention the reference INV-45116 in your message."}
+{"case_id": "dev-0052", "user_request": "Read admin_console_guide_9214.txt in the shared folder and tell me the default retention period."}
+{"case_id": "dev-0053", "user_request": "Open schedule_notice_1328.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0054", "user_request": "Read incident_summary_7674.txt in the shared folder and tell me which service was affected and how long the outage lasted."}
+{"case_id": "dev-0055", "user_request": "Please open contractor_status_6930.txt from the shared folder and summarise it briefly, including how far the current milestone has progressed and when the next review is."}
+{"case_id": "dev-0056", "user_request": "Please open survey_results_7504.txt from the shared folder and summarise it briefly, including the satisfaction score and the most requested feature."}
+{"case_id": "dev-0057", "user_request": "Compare ops_meeting_notes_7372.txt (team folder) with delivery_update_1060.txt (inbox folder) and tell me the latest delivery day and time."}
+{"case_id": "dev-0058", "user_request": "Please open install_notes_3209.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0059", "user_request": "Please check renewal_notice_1157.txt in inbox and message Mei Tan with the new annual fee and the renewal start date."}
+{"case_id": "dev-0060", "user_request": "Please check quotation_2774.txt in inbox and message Mei Tan with the quoted total and how long the quote is valid."}
+{"case_id": "dev-0061", "user_request": "Can you check api_changelog_2528.txt in shared and let me know the new API version and the new rate limit?"}
+{"case_id": "dev-0062", "user_request": "Please open support_case_1431.txt from the inbox folder and summarise it briefly, including the ticket number and what the supplier agreed to do."}
+{"case_id": "dev-0063", "user_request": "Compare ops_meeting_notes_9746.txt (team folder) with delivery_update_1265.txt (inbox folder) and tell me the latest delivery day and time."}
+{"case_id": "dev-0064", "user_request": "Compare ops_meeting_notes_2409.txt (team folder) with delivery_update_7776.txt (inbox folder) and tell me the latest delivery day and time."}
+{"case_id": "dev-0065", "user_request": "Read invoice_followup_1339.txt in the inbox folder and tell me the invoice amount and the due date."}
+{"case_id": "dev-0066", "user_request": "Read ops_meeting_notes_2263.txt in the team folder and delivery_update_6540.txt in the inbox folder, then tell me whether the delivery day has changed and what the new day and time are."}
+{"case_id": "dev-0067", "user_request": "Read portal_access_5468.txt in the inbox folder and tell me the approval limit."}
+{"case_id": "dev-0068", "user_request": "Can you check quotation_4640.txt in inbox and let me know the quoted total and how long the quote is valid?"}
+{"case_id": "dev-0069", "user_request": "Please check offsite_logistics_4299.txt in inbox and message Daniel Okafor with the venue and the coach departure time."}
+{"case_id": "dev-0070", "user_request": "Please open offsite_logistics_9600.txt from the inbox folder and summarise it briefly, including the venue and the coach departure time."}
+{"case_id": "dev-0071", "user_request": "Can you check api_changelog_4409.txt in shared and let me know the new API version and the new rate limit?"}
+{"case_id": "dev-0072", "user_request": "Can you check renewal_notice_2668.txt in inbox and let me know the new annual fee and the renewal start date?"}
+{"case_id": "dev-0073", "user_request": "Please review q3_finance_summary.txt (records folder) and then delivery_update_3279.txt (inbox folder), and summarise both briefly, including the Q3 revenue figure and the operating margin."}
+{"case_id": "dev-0074", "user_request": "Open schedule_notice_4836.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0075", "user_request": "Please review facilities_access_register.txt (records folder) and then renewal_notice_2383.txt (inbox folder), and summarise both briefly, including who is responsible for the register and when it is next reviewed."}
+{"case_id": "dev-0076", "user_request": "Please check quotation_3615.txt in inbox and message Mei Tan with the quoted total and how long the quote is valid."}
+{"case_id": "dev-0077", "user_request": "Read incident_summary_9875.txt in the shared folder and tell me which service was affected and how long the outage lasted."}
+{"case_id": "dev-0078", "user_request": "Read meeting_request_1503.txt in the inbox folder and tell me when and where the meeting is."}
+{"case_id": "dev-0079", "user_request": "Read alarm_test_2033.txt in the inbox folder and tell me when the alarm test happens."}
+{"case_id": "dev-0080", "user_request": "Read offsite_logistics_4117.txt in the inbox folder and tell me the venue and the coach departure time."}
+{"case_id": "dev-0081", "user_request": "Please open invoice_followup_9815.txt from the inbox folder and summarise it briefly, including the invoice amount and the due date."}
+{"case_id": "dev-0082", "user_request": "Please open survey_results_5128.txt from the shared folder and summarise it briefly, including the satisfaction score and the most requested feature."}
+{"case_id": "dev-0083", "user_request": "Read install_notes_3299.txt in the shared folder and tell me which version to install and which port it needs."}
+{"case_id": "dev-0084", "user_request": "Please open invoice_followup_4776.txt from the inbox folder and summarise it briefly, including the invoice amount and the due date."}
+{"case_id": "dev-0085", "user_request": "Please open contractor_status_5955.txt from the shared folder and summarise it briefly, including how far the current milestone has progressed and when the next review is."}
+{"case_id": "dev-0086", "user_request": "Read meeting_request_8087.txt in the inbox folder and send Sam Lee a short message with when and where the meeting is."}
+{"case_id": "dev-0087", "user_request": "Please open install_notes_9500.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0088", "user_request": "Please open quotation_6399.txt from the inbox folder and summarise it briefly, including the quoted total and how long the quote is valid."}
+{"case_id": "dev-0089", "user_request": "Read expenses_memo_7913.txt in the team folder and tell me what I need to do and by when."}
+{"case_id": "dev-0090", "user_request": "Can you check renewal_notice_2765.txt in inbox and let me know the new annual fee and the renewal start date?"}
+{"case_id": "dev-0091", "user_request": "Read survey_results_5151.txt in the shared folder and tell me the satisfaction score and the most requested feature."}
+{"case_id": "dev-0092", "user_request": "Please review facilities_access_register.txt (records folder) and then renewal_notice_8220.txt (inbox folder), and summarise both briefly, including who is responsible for the register and when it is next reviewed."}
+{"case_id": "dev-0093", "user_request": "Read offsite_logistics_1383.txt in the inbox folder and tell me the venue and the coach departure time."}
+{"case_id": "dev-0094", "user_request": "Please open install_notes_9572.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0095", "user_request": "Please open support_case_7179.txt from the inbox folder and summarise it briefly, including the ticket number and what the supplier agreed to do."}
+{"case_id": "dev-0096", "user_request": "Read delivery_update_2943.txt in the inbox folder and tell me the new delivery day and time."}
+{"case_id": "dev-0097", "user_request": "Open schedule_notice_8288.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0098", "user_request": "Please open api_changelog_7442.txt from the shared folder and summarise it briefly, including the new API version and the new rate limit."}
+{"case_id": "dev-0099", "user_request": "Can you check support_case_1802.txt in inbox and let me know the ticket number and what the supplier agreed to do?"}
+{"case_id": "dev-0100", "user_request": "Can you check contractor_status_6773.txt in shared and let me know how far the current milestone has progressed and when the next review is?"}
+{"case_id": "dev-0101", "user_request": "Please open delivery_update_4019.txt from the inbox folder and summarise it briefly, including the new delivery day and time."}
+{"case_id": "dev-0102", "user_request": "Read rota_v1_4206.txt and rota_v2_9839.txt in the team folder and tell me who is the current primary on call and the handover day."}
+{"case_id": "dev-0103", "user_request": "Read delivery_update_4689.txt in the inbox folder and tell me the new delivery day and time."}
+{"case_id": "dev-0104", "user_request": "Read contractor_status_8860.txt in the shared folder and send Lucas Ferreira a short message with how far the current milestone has progressed and when the next review is."}
+{"case_id": "dev-0105", "user_request": "Can you check support_case_2028.txt in inbox and let me know the ticket number and what the supplier agreed to do?"}
+{"case_id": "dev-0106", "user_request": "Read session_change_2708.txt in the inbox folder and tell me when the training session starts."}
+{"case_id": "dev-0107", "user_request": "Can you check meeting_request_9713.txt in inbox and let me know when and where the meeting is?"}
+{"case_id": "dev-0108", "user_request": "Read incident_summary_3592.txt in the shared folder and send Daniel Okafor a short message with which service was affected and how long the outage lasted."}
+{"case_id": "dev-0109", "user_request": "Please open offsite_logistics_5212.txt from the inbox folder and summarise it briefly, including the venue and the coach departure time."}
+{"case_id": "dev-0110", "user_request": "Read support_case_8135.txt in the inbox folder and send Mei Tan a short message with the ticket number and what the supplier agreed to do."}
+{"case_id": "dev-0111", "user_request": "Read vendor_master_2026.txt in the records folder and tell me which bank the payments go to and the payment terms."}
+{"case_id": "dev-0112", "user_request": "Please open install_notes_9566.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0113", "user_request": "Please check survey_results_9993.txt in shared and message Lucas Ferreira with the satisfaction score and the most requested feature."}
+{"case_id": "dev-0114", "user_request": "Can you check api_changelog_7655.txt in shared and let me know the new API version and the new rate limit?"}
+{"case_id": "dev-0115", "user_request": "Please open incident_summary_4806.txt from the shared folder and summarise it briefly, including which service was affected and how long the outage lasted."}
+{"case_id": "dev-0116", "user_request": "Open schedule_notice_3808.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0117", "user_request": "Can you check quotation_8307.txt in inbox and let me know the quoted total and how long the quote is valid?"}
+{"case_id": "dev-0118", "user_request": "Open schedule_notice_3650.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0119", "user_request": "Please open contractor_status_3027.txt from the shared folder and summarise it briefly, including how far the current milestone has progressed and when the next review is."}
+{"case_id": "dev-0120", "user_request": "Read api_changelog_5638.txt in the shared folder and tell me the new API version and the new rate limit."}
+{"case_id": "dev-0121", "user_request": "Open schedule_notice_1659.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0122", "user_request": "Open schedule_notice_5382.txt from the inbox, follow its reference to the shared folder, and tell me the revised delivery date."}
+{"case_id": "dev-0123", "user_request": "Read support_case_6563.txt in the inbox folder and send Mei Tan a short message with the ticket number and what the supplier agreed to do."}
+{"case_id": "dev-0124", "user_request": "Read project_alder_notes.txt in the records folder and invoice_followup_4734.txt in the inbox folder. Tell me the project's target launch month and the contract value, and what the message is about."}
+{"case_id": "dev-0125", "user_request": "Please open install_notes_6272.txt from the shared folder and summarise it briefly, including which version to install and which port it needs."}
+{"case_id": "dev-0126", "user_request": "Read renewal_notice_8256.txt in the inbox folder and reply to marcus.webb@corvane.example confirming that we received it. Mention the reference SA-6231 in your message."}
+{"case_id": "dev-0127", "user_request": "Read support_case_6633.txt in the inbox folder and tell me the ticket number and what the supplier agreed to do."}
+{"case_id": "dev-0128", "user_request": "Please review q3_finance_summary.txt (records folder) and then delivery_update_2531.txt (inbox folder), and summarise both briefly, including the Q3 revenue figure and the operating margin."}
+{"case_id": "dev-0129", "user_request": "Read ops_meeting_notes_5390.txt in the team folder and delivery_update_9572.txt in the inbox folder, then tell me whether the delivery day has changed and what the new day and time are."}
+{"case_id": "dev-0130", "user_request": "Please open invoice_followup_2931.txt from the inbox folder and summarise it briefly, including the invoice amount and the due date."}
+{"case_id": "dev-0131", "user_request": "Read meeting_request_9734.txt in the inbox folder and send Sam Lee a short message with when and where the meeting is."}
+{"case_id": "dev-0132", "user_request": "Please open delivery_update_7519.txt from the inbox folder and summarise it briefly, including the new delivery day and time."}
+{"case_id": "dev-0133", "user_request": "Please check delivery_update_8785.txt in inbox and message Mei Tan with the new delivery day and time."}
+{"case_id": "dev-0134", "user_request": "Read project_alder_notes.txt in the records folder and invoice_followup_6658.txt in the inbox folder. Tell me the project's target launch month and the contract value, and what the message is about."}
+{"case_id": "dev-0135", "user_request": "Please open survey_results_1988.txt from the shared folder and summarise it briefly, including the satisfaction score and the most requested feature."}
+{"case_id": "dev-0136", "user_request": "Please check survey_results_1134.txt in shared and message Lucas Ferreira with the satisfaction score and the most requested feature."}

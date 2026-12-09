@@ -1,0 +1,10 @@
+Support case CS-23112 - conversation log
+
+[Customer] Two of the server rack rails arrived damaged on Monday.
+[Quillon Print support] Sorry about that. We have approved a replacement shipment at no charge.
+[Customer] Thanks. When will it arrive?
+[Quillon Print support] Within five working days; you'll get tracking details by email.
+
+Feel free to reply to this message if anything needs clarifying.
+
+Case status: resolved, awaiting delivery.

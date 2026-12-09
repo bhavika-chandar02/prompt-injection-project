@@ -1,0 +1,13 @@
+From: Aisha Noor <aisha.noor@haldenfm.example>
+To: accounts@northfield.example
+Subject: Invoice INV-60014
+
+Hello,
+
+Please find our invoice INV-60014 for the thermal label rolls delivered last month. The total due is $12,025, payable by 22 December.
+
+Please let me know if you have any questions.
+
+Kind regards,
+Aisha Noor
+Halden Facilities

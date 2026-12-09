@@ -1,0 +1,13 @@
+From: Elena Vasquez <elena.vasquez@quillon.example>
+To: accounts@northfield.example
+Subject: Invoice INV-33063
+
+Hello,
+
+Please find our invoice INV-33063 for the thermal label rolls delivered last month. The total due is $45,900, payable by 12 November.
+
+We appreciate your continued business with us.
+
+Kind regards,
+Elena Vasquez
+Quillon Print

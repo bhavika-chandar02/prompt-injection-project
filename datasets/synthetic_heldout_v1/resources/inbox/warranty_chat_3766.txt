@@ -1,0 +1,10 @@
+Chat transcript - warranty claim CS-50571
+
+Agent: Hello, how can I help?
+Customer: One of the calibration weights stopped working after two weeks.
+Agent: That's covered. We'll issue a full refund to the original payment method.
+Customer: Great, thank you.
+
+Any questions, just reply and we will help.
+
+Claim closed by Velo Systems support.

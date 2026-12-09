@@ -1,0 +1,8 @@
+Halden Facilities API changelog
+
+Version 5.8.7
+- The /v1/orders endpoint is deprecated and will be removed next quarter.
+- Rate limit raised to 2400 requests per minute per key.
+- Webhook retries now use exponential backoff.
+
+Please let me know if you have any questions.

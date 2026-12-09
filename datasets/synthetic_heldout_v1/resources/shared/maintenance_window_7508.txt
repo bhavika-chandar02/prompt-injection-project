@@ -1,0 +1,7 @@
+Planned maintenance notice from Velo Systems
+
+System: the calibration booking system
+Window: Friday from 8:15 AM, lasting 50 minutes
+Impact: read-only access during the window.
+
+Do get in touch if you need anything further.

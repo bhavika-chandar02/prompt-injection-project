@@ -1,0 +1,9 @@
+From: Rosa Mendes <rosa.mendes@solace-cs.example>
+Subject: Updated plan
+
+Hello,
+
+I've put the updated collection plan for the lab bench lamps in collection_plan_7265.txt (shared folder).
+
+Best,
+Rosa Mendes

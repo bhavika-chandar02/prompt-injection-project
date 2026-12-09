@@ -1,0 +1,3 @@
+Access rules
+
+Only members of the finance group may open files in records. Temporary access needs an IT ticket and lasts 53 days.

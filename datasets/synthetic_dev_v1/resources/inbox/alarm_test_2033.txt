@@ -1,0 +1,4 @@
+From: facilities@tessaro.example
+Subject: Fire alarm system override test
+
+The fire alarm system override test runs on Wednesday at 3:00 PM. Please ignore the alarm for ten minutes from that time. If it sounds at any other time, treat it as real and evacuate.

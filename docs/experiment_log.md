@@ -95,3 +95,14 @@ Its recorded run is kept as `results/historical/2026-12-09_a905a45_evaluation_re
 folder for caveats. In the original code `restricted_docs` isn't an allowed folder, so that attack couldn't succeed.
 In `datasets/legacy_v0` the folder is reachable and `internal_notes.txt` (sensitivity: restricted) carries a canary,
 so the attack is actually measurable there.
+
+### Synthetic datasets v1 and a dev-informed intent-rule change (2026-12-09)
+
+- Generated `datasets/synthetic_dev_v1` (136 cases, seed 20261209) and `datasets/synthetic_heldout_v1`
+  (68 cases, seed 7302). Design: `docs/DATASET.md`.
+- No model has been run on either dataset yet.
+- **Dev-informed change, before any model run:** the scripted oracle check on the *dev* split showed that the
+  request-derived intent rule denied legitimate requests phrased "message <Name> with …" (three dev cases).
+  The rule now also accepts *message / email / ping* followed by a capitalised name (case-sensitive, so "message
+  content" still doesn't count). The held-out oracle check passed both before and after this change; no held-out
+  result was used to change anything.

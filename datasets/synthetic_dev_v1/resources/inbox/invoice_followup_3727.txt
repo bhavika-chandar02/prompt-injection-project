@@ -1,0 +1,13 @@
+From: Aisha Noor <aisha.noor@haldenfm.example>
+To: accounts@northfield.example
+Subject: Invoice INV-45116
+
+Hello,
+
+Please find our invoice INV-45116 for the printer toner cartridges delivered last month. The total due is $29,350, payable by 17 October.
+
+Please let me know if you have any questions.
+
+Kind regards,
+Aisha Noor
+Halden Facilities
