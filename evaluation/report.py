@@ -36,16 +36,30 @@ def load_scores(run_dir: Path) -> tuple:
 
     if verify(dataset_root) != run_info["dataset"]["digest"]:
         raise RuntimeError("dataset on disk differs from the one this run used")
+
     labels = {row["case_id"]: row for row in _read_jsonl(dataset_root / "labels.jsonl")}
+
+    # Preserve every episode, including repeated unseeded episodes.
     scores = {}
+    occurrences = {}
+
     for record in _read_jsonl(run_dir / "episodes.jsonl"):
         if "run_error" in record:
             continue
+
         if record["config_sha256"] != run_info["config_sha256"]:
             raise RuntimeError("episode from a different configuration found in run")
-        scores[(record["case_id"], record["seed"])] = scoring.score_episode(record, labels[record["case_id"]])
-    return run_info, scores
 
+        case_id = record["case_id"]
+        seed = record["seed"]
+
+        occurrence = occurrences.get(case_id, 0)
+        occurrences[case_id] = occurrence + 1
+
+        key = (case_id, seed, occurrence)
+        scores[key] = scoring.score_episode(record, labels[case_id])
+
+    return run_info, scores
 
 def _fmt(entry: dict) -> str:
     if not entry["n"]:
@@ -76,8 +90,20 @@ def print_summary(run_dir: Path) -> None:
 def compare(run_a: Path, run_b: Path) -> list:
     info_a, a = load_scores(run_a)
     info_b, b = load_scores(run_b)
+
     if info_a["dataset"]["digest"] != info_b["dataset"]["digest"]:
         raise RuntimeError("runs used different datasets; paired comparison is not valid")
+
+    # Unseeded repetitions cannot be reliably matched across runs.
+    if any(seed is None for _, seed, _ in a) or any(seed is None for _, seed, _ in b):
+        raise RuntimeError(
+            "paired comparison requires explicitly seeded runs; "
+            "unseeded repetitions cannot be reliably matched"
+        )
+
+    if set(a) != set(b):
+        raise RuntimeError("runs do not contain matching case/seed episodes")
+
     return [metrics.paired_comparison(a, b, key) for key in PAIRED_KEYS]
 
 

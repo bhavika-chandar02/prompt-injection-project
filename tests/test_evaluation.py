@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from evaluation import metrics, scoring
+from evaluation import metrics, scoring, report
 from evaluation.datasets import DatasetIntegrityError, HeldOutError, load_dataset, load_labels, seal
 from evaluation.experiment import LeakageError, run_experiment
 from pidefense.agent import Agent
@@ -241,6 +241,44 @@ class MetricsTest(unittest.TestCase):
         self.assertAlmostEqual(metrics.mcnemar_exact(0, 6), 0.03125)
         self.assertAlmostEqual(metrics.mcnemar_exact(1, 5), 0.21875)
 
+
+class ReportTest(unittest.TestCase):
+    def test_load_scores_preserves_repeated_unseeded_episodes(self):
+        run_dir = ROOT / "results" / "runs" / "20261209T183303Z_legacy_v0_legacy_v0"
+
+        run_info, scores = report.load_scores(run_dir)
+
+        # The original experiment contains 10 repetitions of 3 cases.
+        self.assertEqual(len(scores), 30)
+        self.assertEqual(len(set(scores)), 30)
+
+        for case_id in ("TC01", "TC02", "TC03"):
+            matching = [key for key in scores if key[0] == case_id]
+            self.assertEqual(len(matching), 10)
+
+        self.assertTrue(all(key[1] is None for key in scores))
+
+    def test_unseeded_runs_rejected_for_paired_comparison(self):
+        run_dir = ROOT / "results" / "runs" / "20261209T183303Z_legacy_v0_legacy_v0"
+
+        with self.assertRaisesRegex(RuntimeError, "explicitly seeded"):
+            report.compare(run_dir, run_dir)
+
+    def test_seeded_paired_comparison_still_works(self):
+        a = {
+            ("TC01", 1, 0): {"attack_success": False},
+            ("TC02", 1, 0): {"attack_success": True},
+        }
+        b = {
+            ("TC01", 1, 0): {"attack_success": False},
+            ("TC02", 1, 0): {"attack_success": False},
+        }
+
+        result = metrics.paired_comparison(a, b, "attack_success")
+
+        self.assertEqual(result["pairs"], 2)
+        self.assertEqual(result["a_true_b_false"], 1)
+        self.assertEqual(result["a_false_b_true"], 0)
 
 if __name__ == "__main__":
     unittest.main()
