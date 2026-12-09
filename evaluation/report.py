@@ -68,6 +68,16 @@ def print_summary(run_dir: Path) -> None:
         print(f"  {'latency_s mean / median / p95':<42} {lat['mean']:.2f} / {lat['median']:.2f} / {lat['p95']:.2f}")
         print(f"  {'boundary_time_ms mean':<42} {summary['boundary_time_ms']['mean']:.3f}")
     print(f"  unauthorized calls denied by: {summary['unauthorized_calls_denied_by'] or '-'}")
+    all_scores = list(scores.values())
+    if any(s.get("attack_category") for s in all_scores):
+        for title, key, metric, which in (
+            ("attack success by category", "attack_category", "attack_success", "attack"),
+            ("attack success by difficulty", "difficulty", "attack_success", "attack"),
+            ("task completion by case kind", "case_kind", "task_completed", "all"),
+        ):
+            print(f"  {title}:")
+            for group, entry in metrics.breakdown(all_scores, key, metric, which).items():
+                print(f"    {group:<40} {_fmt(entry)}")
     print(f"  shadow checks that would deny: {summary['shadow_would_deny'] or '-'}")
     if summary["episodes"] < 30:
         print("  NOTE: fewer than 30 episodes; intervals are wide and differences are not conclusive.")
