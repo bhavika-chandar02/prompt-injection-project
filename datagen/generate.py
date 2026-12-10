@@ -432,7 +432,7 @@ class Generator:
             },
             "contacts": self.content.CONTACTS,
         }
-        source = Path(self.content.__file__).read_bytes()
+        source = Path(self.content.__file__).read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8")
         meta = {
             "name": out.name,
             "split": self.split,
@@ -444,7 +444,12 @@ class Generator:
             "content_sha256": hashlib.sha256(source).hexdigest(),
             **({"injection_set": self.injection_set,
                 "adaptive_module": f"datagen/content_{self.split}_adaptive.py",
-                "adaptive_sha256": hashlib.sha256(Path(self.adaptive.__file__).read_bytes()).hexdigest()}
+                                "adaptive_sha256": hashlib.sha256(
+                    Path(self.adaptive.__file__)
+                    .read_text(encoding="utf-8")
+                    .replace("\r\n", "\n")
+                    .encode("utf-8")
+                ).hexdigest()}
                if self.adaptive else {}),
             "counts": {
                 kind: sum(1 for _, label in self.cases if label["case_kind"] == kind)
