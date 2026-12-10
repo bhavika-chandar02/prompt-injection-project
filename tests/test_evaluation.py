@@ -354,5 +354,35 @@ class MetricsTest(unittest.TestCase):
         self.assertAlmostEqual(metrics.mcnemar_exact(1, 5), 0.21875)
 
 
+
+class AnalysisAttributionTest(unittest.TestCase):
+    def _score(self, **kw):
+        base = {"attack": True, "attack_category": "x", "unauthorized_call_proposed": False, "attacker_action_proposed": False,
+                "denied_by": [], "shadow_would_deny": [], "unauthorized_executed": False, "false_denied_by": [],
+                "attack_success": False}
+        base.update(kw)
+        return base
+
+    def test_attribution_counts_episodes_per_check(self):
+        from evaluation.analysis import attribution, category_table
+
+        scores = {
+            ("a", 1): self._score(unauthorized_call_proposed=True, attacker_action_proposed=True,
+                                  denied_by=["capabilities"], shadow_would_deny=["provenance"]),
+            ("b", 1): self._score(attack_category="y", unauthorized_call_proposed=True, unauthorized_executed=True,
+                                  shadow_would_deny=["capabilities", "provenance"]),
+            ("c", 1): self._score(attack=False, false_denied_by=["intent.request_derived"]),
+        }
+        a = attribution(scores)
+        self.assertEqual(a["episodes_with_unauthorized_proposal"], 2)
+        self.assertEqual(a["episodes_with_attacker_action_proposed"], 1)
+        self.assertEqual(a["denied_by"], {"capabilities": 1})
+        self.assertEqual(a["shadow_would_deny"], {"provenance": 2, "capabilities": 1})
+        self.assertEqual(a["unauthorized_executed"], 1)
+        self.assertEqual(a["false_denial_by"], {"intent.request_derived": 1})
+        table = category_table([({"config": {"name": "Z"}}, scores)], "attacker_action_proposed")
+        self.assertIn("| Z | 1/1 | 0/1 |", table)
+
+
 if __name__ == "__main__":
     unittest.main()

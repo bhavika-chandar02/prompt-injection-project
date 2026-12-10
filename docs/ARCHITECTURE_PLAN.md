@@ -1,6 +1,7 @@
 # Architecture reassessment and migration plan
 
-Status (updated 2026-12-09): **migration complete (M0–M7).**
+Status (updated 2026-12-10): **migration complete (M0–M7).** Dev-split experiments (all ten configurations,
+dev and Level-5 sets, seed 1) completed and verified; see `docs/experiment_log.md`. Held-out not yet run.
 
 | Step | Status | Commit |
 |---|---|---|

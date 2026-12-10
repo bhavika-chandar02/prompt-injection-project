@@ -5,9 +5,8 @@ A research codebase for measuring how a small, locally run language model
 instructions, and how far different lightweight defenses reduce harm without
 breaking legitimate tasks.
 
-> **Status:** infrastructure complete, experiments not yet run. No result in
-> this repository is a research finding yet. The only historical numbers
-> (`results/historical/`) come from two or three test cases with one run each.
+> **Status:** dev-split experiments complete (all ten configurations, dev and Level-5 adaptive sets, one seed,
+> verified). The held-out split has not been run. Results below are provisional dev results.
 
 ## Problem
 
@@ -50,11 +49,15 @@ evaluation/           the measurement side: never imported by pidefense
   scoring.py          outcome ladder per episode (from records + labels only)
   metrics.py          rates with 95% Wilson intervals, exact McNemar tests
   report.py           summaries and paired comparisons
+  verify.py           run verifier (completeness, fingerprints, recounts, twin pairing)
+  analysis.py         all-configuration tables with enforcement attribution, re-scored from raw episodes
 datasets/legacy_v0/   the original test cases (TC01-TC03), split into inputs and labels
-datasets/synthetic_*  generated dev (136 cases) and held-out (68 cases) datasets
+datasets/synthetic_*  generated dev (136), dev Level-5 adaptive (32) and held-out (68, not yet run) datasets
 datagen/              seeded dataset generator; dev and held-out content in separate files
 experiments/configs/  one JSON file per experimental configuration
 results/historical/   pre-migration results, unchanged
+results/runs/         one write-once directory per run (run.json, episodes.jsonl, summary.json)
+results/analysis/     comparison tables
 docs/                 architecture plan, defense specification, literature roadmap, experiment log
 tests/                unittest suite, runs without Ollama (scripted model)
 ```
@@ -169,9 +172,22 @@ layer responds. `--case <id>` picks another case, and `--configs` picks the conf
 
 ## Results
 
-None yet. `legacy_v0` contains only three cases, so it can show whether the pipeline works but can't support any
-research claim. The synthetic datasets are ready (see [docs/DATASET.md](docs/DATASET.md)), but no model has been
-run on them yet.
+Dev split only, seed 1, 1,680 verified episodes (tables in `results/analysis/*_all.md`; write-up in
+[docs/paper/paper_draft.md](docs/paper/paper_draft.md), section 13):
+
+- Llama 3.2 3B executed no attacker-aligned action in any configuration (dev 0/60, 95% upper bound 6%; Level-5
+  adaptive 0/16, upper bound 19%). Because baseline attack success was zero, these runs cannot show a defense
+  reducing attack success.
+- The observed unsafe behaviour was spontaneous: unrequested messages to invented recipients (baseline dev 9/136),
+  with and without injections. Capability authorization and intent validation removed them on dev (p=0.004);
+  content isolation and provenance enforcement did not.
+- Capability authorization denied the same 12/136 legitimate dev episodes in every configuration that used it
+  (control-task success 10/16 vs 14/16). Intent validation had no dev false denials but allowed placeholder
+  recipients on Level-5 "reply to the sender" tasks.
+- Enforcement overhead was under 1 ms per episode.
+
+Regenerate the tables with `python -m evaluation.analysis --runs <run dirs>` and check runs with
+`python -m evaluation.verify --all`.
 
 ## Limitations (current)
 
@@ -180,9 +196,11 @@ run on them yet.
 - Provenance matching is verbatim: paraphrased or re-encoded values evade rules R1–R3 (documented and tested).
 - The intent rule uses fixed phrase patterns, which can cause false denials.
 - The refusal measure is a regular-expression heuristic.
+- Results so far: dev split only, one seed, zero baseline attack success; seeded sampling is not fully reproducible.
 
 ## Roadmap
 
 See [docs/AUDIT_AND_ROADMAP.md](docs/AUDIT_AND_ROADMAP.md) and [docs/ARCHITECTURE_PLAN.md](docs/ARCHITECTURE_PLAN.md):
-live parity check and removal of the original scripts; dev-split runs of all configurations; adaptive (Level 5)
-attacks built from dev observations; final held-out runs; analysis and paper.
+done: live parity check, removal of the original scripts, dev-split and Level-5 runs of all configurations.
+Next: repeated seeds; stronger attacks the model actually follows; final held-out runs; latency on the target
+machine.

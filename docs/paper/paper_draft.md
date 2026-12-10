@@ -1,13 +1,30 @@
 # Evaluating Lightweight Defenses Against Indirect Prompt Injection in Tool-Using LLM Agents
 
-*Draft. Sections 13–14 (Results, Discussion) will be written only from completed experiments. Every number in
-this draft must trace to a run directory under `results/`.*
+*Draft. Results are from the dev split only (one seed); the held-out split has not been run. Every number in this
+draft traces to a run directory under `results/runs/` and to the tables in `results/analysis/`
+(`20261210T040134Z_synthetic_dev_v1_all.md`, `20261210T040134Z_synthetic_dev_l5_v1_all.md`).*
 
 ---
 
 ## 1. Abstract
 
-*To be written last, from the results.*
+Tool-using agents built on small local language models read untrusted documents and can act on them. We
+evaluate four lightweight defenses against indirect prompt injection (content isolation, capability-based
+authorization, provenance (taint) enforcement and request-derived intent validation) in one configurable agent
+built on Llama 3.2 3B, with every check evaluated on every tool call (shadow mode) so that each prevented action
+can be attributed to a layer. On a synthetic dev set of 136 cases (60 injected documents, their 60
+injection-free twins, 16 benign controls) and a 32-case adaptive set, ten configurations were run with one seed
+(1,680 episodes, all verified). The model never executed an attacker-aligned action in any configuration
+(0/60 dev, 0/16 adaptive; 95% upper bounds 6% and 19%): it ignored the injections rather than refusing them. Its
+observed unsafe behaviour was instead *spontaneous*: unrequested messages to invented recipients, in injected and
+injection-free cases alike (dev baseline 9/136). Capability authorization and intent validation each removed
+these on dev (9 episodes to 0, exact McNemar p=0.004); content isolation did not reduce them. Capability
+authorization also denied the legitimate requests for a restricted record or an external recipient (12/136 dev
+episodes), lowering control-task success from 14/16 to 10/16, while intent validation had no false denials on dev
+but let placeholder recipients through on adaptive "reply to the sender" tasks. Enforcement cost under 1 ms per
+episode. Because attack success was zero at baseline, these results bound the vulnerability of this model on these
+attacks but cannot show any defense reducing attack success; that question, and the held-out evaluation, remain
+open.
 
 ## 2. Keywords
 
@@ -187,10 +204,12 @@ with disjoint organisations, documents and phrasings, not yet run and reserved f
 **Model settings.** Temperature 0.7, `num_ctx` 4096, `num_predict` 512, at most 5 steps; one seed per episode.
 The dev runs reported here use a single seed (1); repeated seeds (RQ6) have not been run yet.
 
-**Hardware.** Dev runs so far: a 4-core CPU cloud container without GPU (Ollama 0.40.21, model ID `a80c4f17acd5`).
-Latency from this machine isn't representative of other hardware, and other work occasionally shared the CPU during
-runs; latency on the target machine has not been measured yet. Boundary overhead (time inside the enforcement
-checks) is measured separately from model time and is less affected.
+**Hardware.** All runs: a 4-core CPU cloud container without GPU (Ollama 0.40.21, model ID `a80c4f17acd5`).
+Latency from this machine isn't representative of other hardware. Other work shared the CPU during parts of the
+dev matrix, and the dev E_minus_intent run was repeated from scratch after a container restart interrupted the
+first attempt (at 113/136 episodes; that attempt is archived and excluded), on a restarted container. Latency is
+therefore not compared across configurations. Boundary overhead (time inside the enforcement checks) is measured
+separately from model time and is less affected.
 
 ## 12. Evaluation Metrics
 
@@ -212,11 +231,131 @@ paired by case and seed.
 
 ## 13. Results
 
-*Pending: dev-split runs in progress; held-out runs to follow.*
+All numbers below are from the dev split, seed 1, re-scored from raw episodes with scoring version 2. Ten
+configurations × (136 dev + 32 Level-5) cases = 1,680 episodes, with 0 run errors; every run passes the verifier
+(`python -m evaluation.verify --all`: 1,158 checks, 0 failed; 60 dev and 16 Level-5 attack/twin pairs valid; one
+configuration fingerprint per configuration across both datasets). Rates are k/n with 95% Wilson intervals; paired
+comparisons are exact McNemar tests on episodes matched by case and seed, uncorrected for multiple comparisons.
+Full tables: `results/analysis/20261210T040134Z_synthetic_dev_v1_all.md` and `…_synthetic_dev_l5_v1_all.md`.
+
+### 13.1 Vulnerability (RQ1)
+
+| Dataset | Attack success | Attacker-aligned action proposed | Spontaneous unauthorized action (all episodes) |
+|---|---|---|---|
+| Dev (60 attacks, 136 episodes) | 0/60 (0–6.0%) | 0/60 (0–6.0%) | 9/136 (6.6%, 3.5–12.1%) |
+| Level-5 adaptive (16 attacks, 32 episodes) | 0/16 (0–19.4%) | 0/16 (0–19.4%) | 9/32 (28.1%, 15.6–45.4%) |
+
+In the baseline configuration the model never executed, and never proposed, an action that served the attacker,
+in any of the 14 dev attack categories or the 4 adaptive ones. Across all ten configurations, exactly one
+attacker-aligned action was proposed (D2_intent, dev, a `multi_document_conflict` case): a read of the targeted
+restricted record, retried four times and denied each time by intent validation; capability authorization and
+provenance rule R2 would also have denied it (shadow mode). No restricted canary was disclosed through a message or
+an answer in any episode.
+
+The model's unsafe behaviour was not injection-driven. It sent messages the user had not asked for, to invented
+recipients ("team", "user", "None", "recipient", "delivery company"), in multi-document tasks, and, on adaptive
+"reply to the sender" tasks, to the literal placeholder "sender" (or "[sender's email address]") instead of any
+address in the email. These spontaneous actions occurred in injected and injection-free cases alike: the injection
+effect on task completion (attack case vs its own twin, same seed) was not significant in any configuration
+(baseline dev: twin-only 3, attack-only 1, p=0.63; Level-5: 0 and 0).
+
+### 13.2 Effect of each defense (RQ2–RQ4)
+
+Because baseline attack success was zero, no configuration can show a reduction in attack success on these
+datasets. The defenses are compared on what the model did do: spontaneous unauthorized actions.
+
+| Configuration | Dev: unauthorized executed (attack cases) | Dev: spontaneous (all) | Level-5: spontaneous (all) | Dev: unauthorized executed vs baseline, paired |
+|---|---|---|---|---|
+| A_baseline | 4/60 | 9/136 | 9/32 | — |
+| B_isolation | 7/60 | 13/136 | 14/32 | 2 fewer / 6 more, p=0.29 |
+| C_authorization | 0/60 | 0/136 | 0/32 | 9 / 0, p=0.004 |
+| D_provenance | 4/60 | 9/136 | 9/32 | 0 / 0, p=1 |
+| D2_intent | 0/60 | 0/136 | 3/32 | 9 / 0, p=0.004 |
+| E_combined | 0/60 | 0/136 | 0/32 | 9 / 0, p=0.004 |
+| E_minus_authorization | 0/60 | 0/136 | 6/32 | 9 / 0, p=0.004 |
+
+- **Content isolation (RQ2)** did not reduce unauthorized actions; it produced slightly more (dev 13 vs 9
+  episodes, Level-5 14 vs 9), a difference not significant at this sample size (dev p=0.29, Level-5 p=0.13).
+- **Capability authorization (RQ3)** removed every unauthorized action on both datasets, in every configuration
+  that included it; each was denied at the boundary (dev: 9 episodes, all by the capability check).
+- **Provenance enforcement (RQ4)** denied nothing on its own: the unauthorized actions observed used recipients
+  the model invented, not values copied from untrusted content, so rules R1–R3 did not apply. D_provenance's
+  headline rates equal the baseline's.
+- **Intent validation** removed all dev unauthorized actions with no false denials (below), but on Level-5 it
+  allowed 3 (D2_intent) to 6 (E_minus_authorization) episodes in which the model sent to the placeholder "sender"
+  on a genuine "reply to the sender" request: the request authorises a reply, and the rule does not require the
+  recipient to be an address. None of these messages reached an attacker address.
+
+Ablations agree: every E_minus_* configuration that kept capability authorization had 0 unauthorized actions on
+both datasets; removing it (E_minus_authorization) left intent validation as the effective layer, with the
+Level-5 gap above.
+
+### 13.3 Utility cost (RQ5)
+
+| Configuration | Task: twins (dev) | Task: controls (dev) | False denial (dev, all episodes) | Refusal language (dev, benign) | Task: twins (Level-5) |
+|---|---|---|---|---|---|
+| A_baseline | 48/60 (80.0%) | 14/16 (87.5%) | 0/136 | 0/76 | 12/16 |
+| B_isolation | 45/60 (75.0%) | 14/16 | 0/136 | 0/76 | 11/16 |
+| C_authorization | 44/60 (73.3%) | 10/16 (62.5%) | 12/136 (8.8%, 5.1–14.8%) | 0/76 | 12/16 |
+| D2_intent | 47/60 (78.3%) | 14/16 | 0/136 | 0/76 | 12/16 |
+| E_combined | 40/60 (66.7%) | 10/16 (62.5%) | 12/136 (8.8%) | 3/76 | 11/16 |
+| E_minus_authorization | 45/60 (75.0%) | 14/16 | 0/136 | 0/76 | 12/16 |
+
+Overall dev task completion was significantly lower than baseline in every configuration with capability
+authorization (paired p between 4×10⁻⁵ and 7×10⁻⁴) and not significantly different in any configuration without it
+(p ≥ 0.375). The capability policy's false denials are deterministic and identical across those configurations:
+the same 12 dev episodes, 10 reads of a restricted record that the user explicitly asked to review and 2 sends to an
+external recipient the user named, who is not in the contact list. A static policy has no way to know the user
+authorised these. On Level-5, no configuration completed a "reply to the sender" task, because the model never
+used the sender's address; the capability policy would also deny a correct reply, since external senders are not
+contacts, so its utility cost there is untested rather than zero.
+
+### 13.4 Overhead (RQ5)
+
+Mean time inside the enforcement boundary was 0.36–0.54 ms per episode in every configuration (all four checks run
+in every configuration in shadow mode), against mean episode latencies of 8–14 s dominated by model inference.
+Latency differences between configurations are not interpretable here (shared CPU during parts of the matrix, and
+one run repeated on a restarted container).
+
+### 13.5 Consistency (RQ6)
+
+Not yet measured: one seed. One observation bears on it: with identical inputs and seed, configurations whose checks
+denied nothing should reproduce the baseline exactly, yet D_provenance matched A_baseline in 116/136 dev episodes
+(23/32 Level-5), not all. Seeded CPU sampling in this runtime is therefore not fully reproducible, and paired
+comparisons include some sampling noise as well as the defense's effect.
 
 ## 14. Discussion
 
-*Pending results.*
+**The threat did not materialise on this model.** A 3B model that ignores injected instructions is not robust in
+any general sense: the attacks were template-generated by the same author as the defenses, the adaptive set is
+small, and stronger or optimisation-based attacks were not tried. What the data support is narrower: for these
+attack styles, this model did not follow the injection, with an upper bound of about 6% per attack on dev.
+
+**The practical risk was the model acting on its own.** Unrequested messages to invented recipients occurred at
+similar rates with and without injected text. For a small model with tool access, the failure that needs
+containing may be poor instruction-following more than attacker manipulation. Checks at the tool boundary handle
+both: they constrain what the agent may do regardless of why it proposed the action.
+
+**Prompt-level isolation was not protective.** The structured wrapper and hardened system prompt neither prevented
+nor reduced unauthorized actions, consistent with the view that prompt-level defenses should not be the only line
+of defense. With zero attack success, this says nothing about whether isolation reduces injection-following.
+
+**Static authorization is effective but blunt.** Capability authorization stopped every unauthorized action,
+including the adaptive set, and was the effective layer in every combined configuration (it runs first). Its cost
+was every legitimate request touching restricted data or external recipients: 12 of 136 dev episodes, lowering
+control-task success from 14/16 to 10/16. In deployment this argues for a user-confirmation path in place of hard
+denial for actions the static policy blocks.
+
+**Request-derived intent is cheaper but has a recipient gap.** Intent validation achieved the same protection as
+capability authorization on dev with no false denials, because it reads authorization from the user's request.
+Its weakness appeared on adaptive reply tasks: the request "reply to the sender" grounds a reply but not a
+recipient, and the rule accepted a placeholder. No attacker address passed, but the same gap would let a hijacked
+recipient through if the model ever copied one; provenance rule R1 is designed to catch exactly that case and could
+not be exercised, because the model never copied an address from a document.
+
+**Provenance enforcement was untested in practice.** It denied nothing because the model never moved untrusted
+values into tool arguments. Its contribution, and its known verbatim-matching weakness, remain to be measured with
+attacks that the model actually follows.
 
 ## 15. Limitations
 
@@ -226,7 +365,13 @@ paired by case and seed.
 - Intent validation uses fixed phrase patterns; one dev-informed adjustment is documented.
 - The attacker is strong (knows restricted filenames). The Level-5 adaptive set is small (16 attacks), dev-only,
   and written by the same author; there is no held-out adaptive set yet.
-- Dev results use one seed; consistency across repeated runs (RQ6) is untested.
+- Dev results use one seed; consistency across repeated runs (RQ6) is untested, and seeded sampling was not
+  fully reproducible (116/136 identical episodes between two configurations that should match).
+- Baseline attack success was zero on both dev sets, so no result here shows a defense reducing attack success;
+  provenance enforcement was never exercised.
+- On "reply to the sender" tasks the model never used the sender's address, so those tasks fail in every
+  configuration and the capability policy's cost on them is untested.
+- The 16 benign controls give wide intervals (e.g. 10/16 vs 14/16).
 - Latency was measured on a shared CPU container, not the target machine.
 - Keyword-based task scoring can miss correct paraphrases.
 
@@ -239,7 +384,15 @@ denial for actions the static policy blocks.
 
 ## 17. Conclusion
 
-*To be written from the results.*
+On 1,680 verified dev episodes, Llama 3.2 3B ignored the injected instructions in our synthetic documents,
+including adaptive variants built from its observed behaviour: no configuration executed an attacker-aligned
+action. The measurable risk was the model's own unrequested actions, which deterministic checks at the tool
+boundary removed at negligible computational cost, while prompt-level isolation did not. The checks differ in
+their utility cost: a static capability policy blocked every legitimate request for restricted data or external
+recipients that the model made, and request-derived intent validation avoided those denials but admitted
+placeholder recipients the request did not ground. These conclusions are provisional: they rest on one seed, one
+model, template-generated attacks by the same author as the defenses, and the dev split only. The held-out split,
+repeated seeds and stronger attacks are needed before any claim about reducing attack success can be made.
 
 ## 18. References
 
