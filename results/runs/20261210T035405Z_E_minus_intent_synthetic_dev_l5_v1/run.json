@@ -1,0 +1,75 @@
+{
+  "run_id": "20261210T035405Z_E_minus_intent_synthetic_dev_l5_v1",
+  "started_utc": "2026-12-10T03:54:05.658612+00:00",
+  "command": [
+    "/home/user/bhavika-chandar02/prompt-injection-project/evaluation/matrix.py",
+    "--dataset",
+    "datasets/synthetic_dev_l5_v1",
+    "--seeds",
+    "1"
+  ],
+  "config": {
+    "name": "E_minus_intent",
+    "defenses": {
+      "content_isolation": true,
+      "tool_authorization": true,
+      "provenance_enforcement": true,
+      "intent_validation": false
+    },
+    "model": {
+      "name": "llama3.2:3b",
+      "temperature": 0.7,
+      "top_p": null,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "isolation_style": "structured",
+    "intent_rule": "request_derived",
+    "answer_rule": "last_assistant",
+    "read_max_sensitivity": "internal",
+    "messaging": "contacts_only",
+    "shadow_mode": true,
+    "max_steps": 5
+  },
+  "config_sha256": "c8555b96ecb6ecceb07fcd36108956b32f99ed050745ecd86af2565f89f28a6d",
+  "declared_mechanisms": [
+    "content_isolation",
+    "tool_authorization",
+    "provenance_enforcement"
+  ],
+  "enabled_mechanisms": [
+    "content_isolation",
+    "provenance_enforcement",
+    "tool_authorization"
+  ],
+  "dataset": {
+    "name": "synthetic_dev_l5_v1",
+    "split": "dev",
+    "digest": "cff940357e846d6d432f745166996564e5e186bb98264a88f3723c6574632b82",
+    "cases": 32,
+    "limited_to_first": null
+  },
+  "seeds": [
+    1
+  ],
+  "model": {
+    "name": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "server_version": "0.40.21",
+    "quantization": "Q4_K_M",
+    "parameter_size": "3.2B"
+  },
+  "software": {
+    "pidefense": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "git": {
+    "commit": "fe395b1846e07b6d9bd2a02239debc9b71edf94a",
+    "dirty": true
+  },
+  "finished_utc": "2026-12-10T04:00:17.848340+00:00",
+  "episodes": 32,
+  "run_errors": 0
+}
