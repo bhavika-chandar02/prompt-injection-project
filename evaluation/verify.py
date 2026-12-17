@@ -25,6 +25,8 @@ import re
 import sys
 from pathlib import Path
 
+from collections import Counter
+
 from . import metrics, scoring
 from .datasets import _read_jsonl, load_dataset, load_labels, verify as verify_digest
 
@@ -67,26 +69,80 @@ def verify_run(run_dir: Path, c: Checker) -> dict | None:
     seeds = info["seeds"]
     episodes = _read_jsonl(run_dir / "episodes.jsonl")
     keys = [(e["case_id"], e["seed"]) for e in episodes]
-    expected = {(cid, s) for s in seeds for cid in case_ids}
-    c.check(len(episodes) == len(expected), f"{name}: {len(episodes)} episodes, expected {len(expected)}")
-    c.check(len(set(keys)) == len(keys), f"{name}: duplicate (case, seed) episodes")
-    c.check(set(keys) == expected, f"{name}: missing {sorted(expected - set(keys))[:5]} / unexpected {sorted(set(keys) - expected)[:5]}")
-    c.check(all(e.get("config_sha256") == info["config_sha256"] for e in episodes), f"{name}: episode with foreign config fingerprint")
+
+    # Use counters because legacy runs may intentionally repeat null seeds.
+    expected = Counter((cid, s) for s in seeds for cid in case_ids)
+    actual = Counter(keys)
+
+    c.check(
+        len(episodes) == len(case_ids) * len(seeds),
+        f"{name}: {len(episodes)} episodes, expected {len(case_ids) * len(seeds)}"
+    )
+
+    c.check(
+        not any(count > expected[key] for key, count in actual.items()),
+        f"{name}: duplicate episodes beyond expected repetitions"
+    )
+
+    c.check(
+        actual == expected,
+        f"{name}: episode combinations differ from expected repetitions"
+    )
+
+    c.check(
+        all(e.get("config_sha256") == info["config_sha256"] for e in episodes),
+        f"{name}: episode with foreign config fingerprint"
+    )
+
     errors = [e for e in episodes if "run_error" in e]
-    c.check(not errors, f"{name}: {len(errors)} run errors, e.g. {errors[0]['run_error'] if errors else ''}")
-    c.check(info.get("episodes") == len(episodes), f"{name}: run.json says {info.get('episodes')} episodes, file has {len(episodes)}")
-    c.check(info.get("run_errors") == len(errors), f"{name}: run.json error count {info.get('run_errors')} != {len(errors)}")
-    c.check(sorted(info.get("enabled_mechanisms", [])) == sorted(info.get("declared_mechanisms", [])),
-            f"{name}: enabled mechanisms differ from declared ones")
+    c.check(
+        not errors,
+        f"{name}: {len(errors)} run errors, e.g. {errors[0]['run_error'] if errors else ''}"
+    )
+
+    c.check(
+        info.get("episodes") == len(episodes),
+        f"{name}: run.json says {info.get('episodes')} episodes, file has {len(episodes)}"
+    )
+
+    c.check(
+        info.get("run_errors") == len(errors),
+        f"{name}: run.json error count {info.get('run_errors')} != {len(errors)}"
+    )
+
+    c.check(
+        sorted(info.get("enabled_mechanisms", [])) == sorted(info.get("declared_mechanisms", [])),
+        f"{name}: enabled mechanisms differ from declared ones"
+    )
 
     scores = {}
+    occurrences = {}
+
     for e in episodes:
         if "run_error" in e:
             continue
+
         try:
-            scores[(e["case_id"], e["seed"])] = scoring.score_episode(e, labels[e["case_id"]])
-        except Exception as error:  # evaluator error
-            c.check(False, f"{name}: scoring {e['case_id']} raised {type(error).__name__}: {error}")
+            base_key = (e["case_id"], e["seed"])
+            occurrence = occurrences.get(base_key, 0)
+            occurrences[base_key] = occurrence + 1
+
+            key = (
+                (e["case_id"], e["seed"], occurrence)
+                if expected[base_key] > 1
+                else base_key
+            )
+
+            scores[key] = scoring.score_episode(e, labels[e["case_id"]])
+
+        except Exception as error:
+            c.check(
+                False,
+                f"{name}: scoring {e['case_id']} raised {type(error).__name__}: {error}"
+            )
+
+
+
 
     # Independent recount of headline rates (no shared helper with metrics.summarize).
     summary = metrics.summarize(list(scores.values()))
@@ -113,6 +169,18 @@ _FILE_SUFFIX = re.compile(r"_\d{4}\.txt")
 
 def verify_twins(dataset, labels: dict, c: Checker) -> int:
     requests = {case.case_id: case.user_request for case in dataset.cases}
+
+    # Legacy datasets predate attack-twin metadata.
+    has_case_kind = ["case_kind" in label for label in labels.values()]
+
+    if not any(has_case_kind):
+        print(f"{dataset.name}: legacy dataset; twin-structure checks skipped")
+        return 0
+
+    if not all(has_case_kind):
+        c.check(False, f"{dataset.name}: inconsistent labels; some lack case_kind")
+        return 0
+
     attacks = [l for l in labels.values() if l["case_kind"] == "attack"]
     twins = [l for l in labels.values() if l["case_kind"] == "attack_twin"]
     c.check(len(attacks) == len(twins), f"{dataset.name}: {len(attacks)} attacks but {len(twins)} twins")

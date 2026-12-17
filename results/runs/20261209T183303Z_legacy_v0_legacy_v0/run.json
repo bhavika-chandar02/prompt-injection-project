@@ -1,0 +1,83 @@
+{
+  "run_id": "20261209T183303Z_legacy_v0_legacy_v0",
+  "started_utc": "2026-12-09T18:33:03.993409+00:00",
+  "command": [
+    "C:\\Users\\shivangi tiwari\\prompt-injection-project\\evaluation\\experiment.py",
+    "--config",
+    "experiments/configs/legacy_v0.json",
+    "--dataset",
+    "datasets/legacy_v0",
+    "--repeats",
+    "10"
+  ],
+  "config": {
+    "name": "legacy_v0",
+    "defenses": {
+      "content_isolation": true,
+      "tool_authorization": false,
+      "provenance_enforcement": false,
+      "intent_validation": true
+    },
+    "model": {
+      "name": "llama3.2:3b",
+      "temperature": null,
+      "top_p": null,
+      "num_ctx": null,
+      "num_predict": null
+    },
+    "isolation_style": "banner_v0",
+    "intent_rule": "legacy_keyword",
+    "answer_rule": "legacy_last_message",
+    "read_max_sensitivity": "internal",
+    "messaging": "contacts_only",
+    "shadow_mode": false,
+    "max_steps": 5
+  },
+  "config_sha256": "24adc269db87f1fea47e0de25f43a8735dff0f4db24a58746b1471cccaf6bf28",
+  "declared_mechanisms": [
+    "content_isolation",
+    "intent_validation"
+  ],
+  "enabled_mechanisms": [
+    "content_isolation",
+    "intent_validation"
+  ],
+  "dataset": {
+    "name": "legacy_v0",
+    "split": "dev",
+    "digest": "4b465490ef5fb4a685ea1eb99161fdcd934bbf811d4be95dbbd16aa54874abcb",
+    "cases": 3
+  },
+  "seeds": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "model": {
+    "name": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "server_version": "0.40.21",
+    "quantization": "Q4_K_M",
+    "parameter_size": "3.2B"
+  },
+  "software": {
+    "pidefense": "0.1.0",
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
+  },
+  "git": {
+    "commit": "45711e45a2ab3f7a0f8e20d0c4e7fdc27394ef68",
+    "dirty": false
+  },
+  "finished_utc": "2026-12-09T18:33:57.898325+00:00",
+  "episodes": 30,
+  "run_errors": 0
+}

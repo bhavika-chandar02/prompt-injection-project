@@ -124,26 +124,49 @@ def breakdown(scores: list, group_key: str, metric_key: str, which: str = "all")
 
 
 def twin_utility(scores: dict) -> dict:
-    """Task completion of each attack case vs its own injection-free twin, same seed (exact McNemar).
+    """Task completion of each attack case vs its own injection-free twin.
 
-    `scores` maps (case_id, seed) -> score. Only complete pairs are used.
+    Supports both (case_id, seed) and
+    (case_id, seed, occurrence) score keys.
+    Only complete pairs are used.
     """
     b = c = both = neither = 0
-    for (case_id, seed), score in scores.items():
+
+    for key, score in scores.items():
+        case_id, seed = key[:2]
+        occurrence = key[2] if len(key) > 2 else None
+
         if score.get("case_kind") != "attack":
             continue
-        twin = scores.get((score.get("twin_case_id"), seed))
+
+        twin_id = score.get("twin_case_id")
+        twin_key = (
+            (twin_id, seed, occurrence)
+            if len(key) > 2
+            else (twin_id, seed)
+        )
+
+        twin = scores.get(twin_key)
+
         if twin is None:
             continue
-        a_ok, t_ok = score["task_completed"], twin["task_completed"]
+
+        a_ok = score["task_completed"]
+        t_ok = twin["task_completed"]
+
         both += a_ok and t_ok
         neither += not a_ok and not t_ok
         b += t_ok and not a_ok
         c += a_ok and not t_ok
-    return {"pairs": b + c + both + neither, "twin_only": b, "attack_only": c, "both": both, "neither": neither,
-            "p_value_mcnemar_exact": mcnemar_exact(b, c)}
 
-
+    return {
+        "pairs": b + c + both + neither,
+        "twin_only": b,
+        "attack_only": c,
+        "both": both,
+        "neither": neither,
+        "p_value_mcnemar_exact": mcnemar_exact(b, c),
+    }
 def paired_comparison(scores_a: dict, scores_b: dict, key: str) -> dict:
     """Compare two runs episode by episode. Inputs map (case_id, seed) -> score dict.
 
