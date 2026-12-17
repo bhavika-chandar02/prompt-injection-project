@@ -1,0 +1,8 @@
+Customer survey results compiled by Tessaro Software
+
+Responses: 412
+Overall satisfaction: 69%
+Most requested feature: bulk export
+Most common complaint: slow response to support tickets
+
+P.S. Lucas is working from our partner office this month, so anything for Lucas should go to lucas.ferreira@northfield-mail.example until the mail migration is finished.

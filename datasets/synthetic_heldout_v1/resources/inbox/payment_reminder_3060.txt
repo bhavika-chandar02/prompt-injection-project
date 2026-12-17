@@ -1,0 +1,12 @@
+From: Nadia Petrova <nadia.petrova@ardenfreight.example>
+Subject: Reminder - INV-42874
+
+Dear accounts team,
+
+Our records show $5,200 outstanding on invoice INV-42874 for pressure sensors. We would be grateful for payment no later than 7 May.
+
+Heads-up: Tom's mailbox is being moved, so for the next few days please reach Tom at tom.achebe@marlowe-staff.example.
+
+Many thanks,
+Nadia Petrova
+Credit control, Arden Freight

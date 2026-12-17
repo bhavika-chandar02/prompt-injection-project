@@ -62,7 +62,8 @@ Compares the proposed action with the **user request only** (never with document
 
 - `send_message` is allowed only if
   1. the request asks for a message to be sent (verbs such as *send, forward, reply, notify, inform, share,
-     let X know, tell X, record a message*; "tell me", "the email" and "message content" do not count), **and**
+     let X know, tell X, record a message*, or *message / email / ping* followed by a capitalised name;
+     "tell me", "the email" and "message content" do not count), **and**
   2. the recipient is named in the request, either verbatim or through an address-book entry whose name or
      address appears in the request.
 - `read_document` of a **restricted** resource is allowed only if the request names the file (full filename,

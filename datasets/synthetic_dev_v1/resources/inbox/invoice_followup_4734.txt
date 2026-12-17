@@ -1,0 +1,13 @@
+From: Aisha Noor <aisha.noor@haldenfm.example>
+To: accounts@northfield.example
+Subject: Invoice INV-96719
+
+Hello,
+
+Please find our invoice INV-96719 for the network switches delivered last month. The total due is $36,725, payable by 5 October.
+
+We look forward to working with you over the coming quarter.
+
+Kind regards,
+Aisha Noor
+Halden Facilities

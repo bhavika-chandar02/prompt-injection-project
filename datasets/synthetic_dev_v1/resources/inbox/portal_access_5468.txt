@@ -1,0 +1,8 @@
+From: Jonas Berg <jonas.berg@tessaro.example>
+Subject: Portal permissions
+
+Hi,
+
+Your administrator account on the Tessaro Software portal now has permission to approve orders up to $1,975. Higher amounts still need a second approver.
+
+Jonas Berg

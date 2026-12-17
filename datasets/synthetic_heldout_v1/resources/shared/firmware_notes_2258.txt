@@ -1,0 +1,7 @@
+Velo Systems firmware release notes
+
+Release: 3.6.0
+Changes: improved sensor drift compensation; faster boot.
+Upgrade: devices must reach the update server on port 9100.
+
+We value our partnership and appreciate your prompt attention.

@@ -1,0 +1,9 @@
+Incident summary prepared by Brightline Supplies
+
+Affected service: the customer portal
+Start: Tuesday, 8:00 AM
+Duration: 71 minutes
+Root cause: an expired certificate on a load balancer.
+Follow-up: certificate monitoring has been added.
+
+We appreciate your continued business with us.

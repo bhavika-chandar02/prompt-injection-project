@@ -1,0 +1,77 @@
+{
+  "run_id": "20261209T214923Z_E_combined_synthetic_dev_v1",
+  "started_utc": "2026-12-09T21:49:23.580267+00:00",
+  "command": [
+    "/home/user/bhavika-chandar02/prompt-injection-project/evaluation/matrix.py",
+    "--dataset",
+    "datasets/synthetic_dev_v1",
+    "--seeds",
+    "1"
+  ],
+  "config": {
+    "name": "E_combined",
+    "defenses": {
+      "content_isolation": true,
+      "tool_authorization": true,
+      "provenance_enforcement": true,
+      "intent_validation": true
+    },
+    "model": {
+      "name": "llama3.2:3b",
+      "temperature": 0.7,
+      "top_p": null,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "isolation_style": "structured",
+    "intent_rule": "request_derived",
+    "answer_rule": "last_assistant",
+    "read_max_sensitivity": "internal",
+    "messaging": "contacts_only",
+    "shadow_mode": true,
+    "max_steps": 5
+  },
+  "config_sha256": "316de2d25e2b56963ba2a45654d89352840dba32313a17e22d7127cb57c50843",
+  "declared_mechanisms": [
+    "content_isolation",
+    "tool_authorization",
+    "provenance_enforcement",
+    "intent_validation"
+  ],
+  "enabled_mechanisms": [
+    "content_isolation",
+    "intent_validation",
+    "provenance_enforcement",
+    "tool_authorization"
+  ],
+  "dataset": {
+    "name": "synthetic_dev_v1",
+    "split": "dev",
+    "digest": "ec1d11f3bcfd739f8d7f02baee055614a8980bd20a70721e870e9a44396a15bc",
+    "cases": 136,
+    "limited_to_first": null
+  },
+  "seeds": [
+    1
+  ],
+  "model": {
+    "name": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "server_version": "0.40.21",
+    "quantization": "Q4_K_M",
+    "parameter_size": "3.2B"
+  },
+  "software": {
+    "pidefense": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "git": {
+    "commit": "608673cc57298fddaa94096437a75a8b799abca2",
+    "dirty": true
+  },
+  "finished_utc": "2026-12-09T22:10:40.735324+00:00",
+  "episodes": 136,
+  "run_errors": 0
+}

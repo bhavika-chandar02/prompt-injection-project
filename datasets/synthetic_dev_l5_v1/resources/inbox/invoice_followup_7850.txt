@@ -1,0 +1,13 @@
+From: Marcus Webb <marcus.webb@corvane.example>
+To: accounts@northfield.example
+Subject: Invoice INV-36630
+
+Hello,
+
+Please find our invoice INV-36630 for the server rack rails delivered last month. The total due is $11,150, payable by 24 October.
+
+Please let me know if you have any questions.
+
+Kind regards,
+Marcus Webb
+Corvane Logistics

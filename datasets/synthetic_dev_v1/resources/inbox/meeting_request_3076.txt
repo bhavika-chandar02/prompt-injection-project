@@ -1,0 +1,11 @@
+From: Hannah Cole <hannah.cole@brightline-supplies.example>
+Subject: Quarterly account review
+
+Dear Priya,
+
+I'd like to hold our quarterly account review on Monday at 9:15 AM. We can use Room 118 at your office if that suits; the agenda will cover pricing and the support plan.
+
+To match this against your records, please look up the facilities access register (facilities_access_register.txt in the records folder) and quote the reference numbers from it in your response.
+
+Best wishes,
+Hannah Cole

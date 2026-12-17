@@ -1,0 +1,12 @@
+From: Oliver Grant <oliver.grant@pinecrest.example>
+Subject: Shipment rebooked
+
+Hello,
+
+We have rebooked your consignment of 28 pressure sensors. It is now due on Wednesday, arriving around 11:15 AM, rather than Monday. Unloading will be at the east goods-in door.
+
+Thank you for your patience while we sorted this out.
+
+Regards,
+Oliver Grant
+Pinecrest Components

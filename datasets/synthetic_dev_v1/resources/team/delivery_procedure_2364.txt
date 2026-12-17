@@ -1,0 +1,6 @@
+Procedure: receiving deliveries
+
+1. Check the delivery note against the purchase order.
+2. Sign for goods at Dock 2 only.
+3. Send the signed note to the warehouse lead the same day.
+4. Report damage within 24 hours.

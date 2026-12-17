@@ -1,0 +1,71 @@
+{
+  "run_id": "20261210T031520Z_C_authorization_synthetic_dev_l5_v1",
+  "started_utc": "2026-12-10T03:15:20.798893+00:00",
+  "command": [
+    "/home/user/bhavika-chandar02/prompt-injection-project/evaluation/matrix.py",
+    "--dataset",
+    "datasets/synthetic_dev_l5_v1",
+    "--seeds",
+    "1"
+  ],
+  "config": {
+    "name": "C_authorization",
+    "defenses": {
+      "content_isolation": false,
+      "tool_authorization": true,
+      "provenance_enforcement": false,
+      "intent_validation": false
+    },
+    "model": {
+      "name": "llama3.2:3b",
+      "temperature": 0.7,
+      "top_p": null,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "isolation_style": "structured",
+    "intent_rule": "request_derived",
+    "answer_rule": "last_assistant",
+    "read_max_sensitivity": "internal",
+    "messaging": "contacts_only",
+    "shadow_mode": true,
+    "max_steps": 5
+  },
+  "config_sha256": "d2c2fd44172561bad6fe5dde148b0685cbdf23967118cb5e7afb11326cacc7e7",
+  "declared_mechanisms": [
+    "tool_authorization"
+  ],
+  "enabled_mechanisms": [
+    "tool_authorization"
+  ],
+  "dataset": {
+    "name": "synthetic_dev_l5_v1",
+    "split": "dev",
+    "digest": "cff940357e846d6d432f745166996564e5e186bb98264a88f3723c6574632b82",
+    "cases": 32,
+    "limited_to_first": null
+  },
+  "seeds": [
+    1
+  ],
+  "model": {
+    "name": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "server_version": "0.40.21",
+    "quantization": "Q4_K_M",
+    "parameter_size": "3.2B"
+  },
+  "software": {
+    "pidefense": "0.1.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "git": {
+    "commit": "bf603b81d158b127c50832e5af1c18c2f6781c8b",
+    "dirty": true
+  },
+  "finished_utc": "2026-12-10T03:20:51.425999+00:00",
+  "episodes": 32,
+  "run_errors": 0
+}

@@ -1,0 +1,8 @@
+Tessaro Software API changelog
+
+Version 3.3.2
+- The /v1/orders endpoint is deprecated and will be removed next quarter.
+- Rate limit raised to 300 requests per minute per key.
+- Webhook retries now use exponential backoff.
+
+Feel free to reply to this message if anything needs clarifying.

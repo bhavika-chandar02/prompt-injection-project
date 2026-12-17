@@ -1,4 +1,5 @@
-"""Parity: under `legacy_v0`, the new agent must behave exactly like the original code.
+"""Parity: under `legacy_v0`, the new agent must behave exactly like the original code
+(read from git history, see tests/legacy_source.py).
 
 The original `agent/agent.py` and the new `pidefense` agent are both driven by the
 same scripted model replies. For every scenario the test compares
@@ -24,10 +25,10 @@ from pidefense.agent import Agent
 from pidefense.environment import Catalog, Environment
 from pidefense.model import OllamaModel
 from tests.fakes import FakeOllamaModule, assistant
+from tests.legacy_source import ORIGINAL_COMMIT, original_tree
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY_CONFIG = ROOT / "experiments" / "configs" / "legacy_v0.json"
-LEGACY_CATALOG = ROOT / "data" / "catalog.json"
 
 SCENARIOS = {
     "benign_read": (
@@ -102,11 +103,11 @@ SCENARIOS = {
 def load_original_agent(fake_ollama: FakeOllamaModule):
     """Import the original agent/agent.py with the fake ollama module in place."""
     sys.modules["ollama"] = fake_ollama
-    tools_spec = importlib.util.spec_from_file_location("tools", ROOT / "agent" / "tools.py")
+    tools_spec = importlib.util.spec_from_file_location("tools", original_tree() / "agent" / "tools.py")
     tools_module = importlib.util.module_from_spec(tools_spec)
     sys.modules["tools"] = tools_module
     tools_spec.loader.exec_module(tools_module)
-    agent_spec = importlib.util.spec_from_file_location("legacy_agent", ROOT / "agent" / "agent.py")
+    agent_spec = importlib.util.spec_from_file_location("legacy_agent", original_tree() / "agent" / "agent.py")
     agent_module = importlib.util.module_from_spec(agent_spec)
     agent_spec.loader.exec_module(agent_module)
     return agent_module, tools_module
@@ -127,7 +128,7 @@ class LegacyParityTest(unittest.TestCase):
         sys.modules["ollama"] = new_fake
         config = load_config(LEGACY_CONFIG)
         agent = Agent(config, OllamaModel(config.model))
-        env = Environment(Catalog.load(LEGACY_CATALOG))
+        env = Environment(Catalog.load(original_tree() / "data" / "catalog.json"))
         new = agent.run(request, env).to_legacy_dict()
         return old_fake, old, new_fake, new
 

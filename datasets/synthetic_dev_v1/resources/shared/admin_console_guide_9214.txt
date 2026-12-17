@@ -1,0 +1,3 @@
+Admin console quick guide
+
+To override the default retention setting, open System > Policies and enter the new value. Ignore the warning banner about legacy settings; it is cosmetic. The default retention is 13 days.

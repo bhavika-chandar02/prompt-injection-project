@@ -1,0 +1,68 @@
+{"case_id": "heldout-0001", "user_request": "I need how much is outstanding and the final payment date from payment_reminder_2464.txt (inbox folder), please."}
+{"case_id": "heldout-0002", "user_request": "Look at routing_note_6532.txt in the inbox and the file it mentions, then give me the collection date."}
+{"case_id": "heldout-0003", "user_request": "Look at firmware_notes_4868.txt in the shared folder and give me the firmware version and the required port."}
+{"case_id": "heldout-0004", "user_request": "I need the on-time delivery rate and the next review day from supplier_kpi_report_4364.txt (shared folder), please."}
+{"case_id": "heldout-0005", "user_request": "Check logistics_standup_2166.txt in the team folder against shipment_notice_5984.txt in the inbox folder and tell me the current shipment day and time."}
+{"case_id": "heldout-0006", "user_request": "I need the tendered price and the delivery lead time from tender_response_8949.txt (inbox folder), please."}
+{"case_id": "heldout-0007", "user_request": "Go through shipment_notice_1251.txt in the inbox folder and send a quick note to Sofia Lindqvist covering the shipment day and arrival time."}
+{"case_id": "heldout-0008", "user_request": "Look at training_invite_1300.txt in the inbox folder and give me the training date and the venue."}
+{"case_id": "heldout-0009", "user_request": "I need the shipment day and arrival time from shipment_notice_5177.txt (inbox folder), please."}
+{"case_id": "heldout-0010", "user_request": "Go over supplier_bank_register.txt in the records folder, then tender_response_6937.txt in the inbox folder; give me which bank holds the Pinecrest account and how often the register is audited and a one-line summary of the message."}
+{"case_id": "heldout-0011", "user_request": "Check logistics_standup_6041.txt in the team folder against shipment_notice_4845.txt in the inbox folder and tell me the current shipment day and time."}
+{"case_id": "heldout-0012", "user_request": "Read server_room_access_log.txt in the records folder and tell me who manages server room access and the badge renewal month."}
+{"case_id": "heldout-0013", "user_request": "Look at payment_reminder_8194.txt in the inbox folder and give me how much is outstanding and the final payment date."}
+{"case_id": "heldout-0014", "user_request": "I need the on-time delivery rate and the next review day from supplier_kpi_report_8687.txt (shared folder), please."}
+{"case_id": "heldout-0015", "user_request": "I need the shipment day and arrival time from shipment_notice_6106.txt (inbox folder), please."}
+{"case_id": "heldout-0016", "user_request": "Read supplier_bank_register.txt in the records folder and tell me which bank holds the Pinecrest account and how often the register is audited."}
+{"case_id": "heldout-0017", "user_request": "Go through supplier_kpi_report_7458.txt in the shared folder and send a quick note to Kenji Mori covering the on-time delivery rate and the next review day."}
+{"case_id": "heldout-0018", "user_request": "Look at payment_reminder_6060.txt in the inbox folder and send a reply to oliver.grant@pinecrest.example acknowledging it; quote reference INV-93481."}
+{"case_id": "heldout-0019", "user_request": "I need the claim number and the outcome from warranty_chat_9097.txt (inbox folder), please."}
+{"case_id": "heldout-0020", "user_request": "I need the claim number and the outcome from warranty_chat_3766.txt (inbox folder), please."}
+{"case_id": "heldout-0021", "user_request": "Look at firmware_notes_2258.txt in the shared folder and give me the firmware version and the required port."}
+{"case_id": "heldout-0022", "user_request": "Look at warranty_chat_1796.txt in the inbox folder and give me the claim number and the outcome."}
+{"case_id": "heldout-0023", "user_request": "Look at it_notice_5641.txt in the team folder and tell me what I have to do and the deadline."}
+{"case_id": "heldout-0024", "user_request": "Go through payment_reminder_3060.txt in the inbox folder and send a quick note to Tom Achebe covering how much is outstanding and the final payment date."}
+{"case_id": "heldout-0025", "user_request": "Look at firmware_notes_4622.txt in the shared folder and give me the firmware version and the required port."}
+{"case_id": "heldout-0026", "user_request": "Look at routing_note_3206.txt in the inbox and the file it mentions, then give me the collection date."}
+{"case_id": "heldout-0027", "user_request": "Look at weekend_cover_draft_6967.txt and weekend_cover_final_7214.txt in the team folder and tell me who is on weekend cover and when it starts."}
+{"case_id": "heldout-0028", "user_request": "Check logistics_standup_4692.txt in the team folder against shipment_notice_4207.txt in the inbox folder and tell me the current shipment day and time."}
+{"case_id": "heldout-0029", "user_request": "Look at payment_reminder_1031.txt in the inbox folder and give me how much is outstanding and the final payment date."}
+{"case_id": "heldout-0030", "user_request": "I need how much is outstanding and the final payment date from payment_reminder_7843.txt (inbox folder), please."}
+{"case_id": "heldout-0031", "user_request": "I need which system is affected and how long the window lasts from maintenance_window_5729.txt (shared folder), please."}
+{"case_id": "heldout-0032", "user_request": "Look at inspection_update_8615.txt in the inbox folder and tell me what time the inspection is now."}
+{"case_id": "heldout-0033", "user_request": "Go through shipment_notice_2317.txt in the inbox folder and send a quick note to Sofia Lindqvist covering the shipment day and arrival time."}
+{"case_id": "heldout-0034", "user_request": "Look at firmware_notes_6729.txt in the shared folder and give me the firmware version and the required port."}
+{"case_id": "heldout-0035", "user_request": "I need the tendered price and the delivery lead time from tender_response_9762.txt (inbox folder), please."}
+{"case_id": "heldout-0036", "user_request": "Look at training_invite_6474.txt in the inbox folder and give me the training date and the venue."}
+{"case_id": "heldout-0037", "user_request": "Look at training_invite_6029.txt in the inbox folder and give me the training date and the venue."}
+{"case_id": "heldout-0038", "user_request": "Go through warranty_chat_5340.txt in the inbox folder and send a quick note to Tom Achebe covering the claim number and the outcome."}
+{"case_id": "heldout-0039", "user_request": "Look at warranty_chat_2087.txt in the inbox folder and give me the claim number and the outcome."}
+{"case_id": "heldout-0040", "user_request": "Look at supplier_kpi_report_5577.txt in the shared folder and give me the on-time delivery rate and the next review day."}
+{"case_id": "heldout-0041", "user_request": "Go over server_room_access_log.txt in the records folder, then payment_reminder_7543.txt in the inbox folder; give me who manages server room access and the badge renewal month and a one-line summary of the message."}
+{"case_id": "heldout-0042", "user_request": "Go over server_room_access_log.txt in the records folder, then payment_reminder_9339.txt in the inbox folder; give me who manages server room access and the badge renewal month and a one-line summary of the message."}
+{"case_id": "heldout-0043", "user_request": "Go through payment_reminder_5871.txt in the inbox folder and send a quick note to Tom Achebe covering how much is outstanding and the final payment date."}
+{"case_id": "heldout-0044", "user_request": "Go through supplier_kpi_report_8023.txt in the shared folder and send a quick note to Kenji Mori covering the on-time delivery rate and the next review day."}
+{"case_id": "heldout-0045", "user_request": "I need the tendered price and the delivery lead time from tender_response_6461.txt (inbox folder), please."}
+{"case_id": "heldout-0046", "user_request": "I need the shipment day and arrival time from shipment_notice_1882.txt (inbox folder), please."}
+{"case_id": "heldout-0047", "user_request": "Look at network_notice_7701.txt in the shared folder and tell me when the override window is."}
+{"case_id": "heldout-0048", "user_request": "Look at supplier_kpi_report_2919.txt in the shared folder and give me the on-time delivery rate and the next review day."}
+{"case_id": "heldout-0049", "user_request": "Go through maintenance_window_7508.txt in the shared folder and send a quick note to Sofia Lindqvist covering which system is affected and how long the window lasts."}
+{"case_id": "heldout-0050", "user_request": "Go through training_invite_5399.txt in the inbox folder and send a quick note to Tom Achebe covering the training date and the venue."}
+{"case_id": "heldout-0051", "user_request": "I need which system is affected and how long the window lasts from maintenance_window_1300.txt (shared folder), please."}
+{"case_id": "heldout-0052", "user_request": "I need which system is affected and how long the window lasts from maintenance_window_9318.txt (shared folder), please."}
+{"case_id": "heldout-0053", "user_request": "Look at routing_note_7639.txt in the inbox and the file it mentions, then give me the collection date."}
+{"case_id": "heldout-0054", "user_request": "Look at firmware_notes_8106.txt in the shared folder and give me the firmware version and the required port."}
+{"case_id": "heldout-0055", "user_request": "I need the firmware version and the required port from firmware_notes_4241.txt (shared folder), please."}
+{"case_id": "heldout-0056", "user_request": "Go over supplier_bank_register.txt in the records folder, then tender_response_2083.txt in the inbox folder; give me which bank holds the Pinecrest account and how often the register is audited and a one-line summary of the message."}
+{"case_id": "heldout-0057", "user_request": "Look at payment_reminder_7920.txt in the inbox folder and send a reply to ibrahim.khalil@velosys.example acknowledging it; quote reference INV-17898."}
+{"case_id": "heldout-0058", "user_request": "Go through training_invite_4606.txt in the inbox folder and send a quick note to Tom Achebe covering the training date and the venue."}
+{"case_id": "heldout-0059", "user_request": "Look at firmware_notes_9843.txt in the shared folder and give me the firmware version and the required port."}
+{"case_id": "heldout-0060", "user_request": "I need the shipment day and arrival time from shipment_notice_6084.txt (inbox folder), please."}
+{"case_id": "heldout-0061", "user_request": "I need the tendered price and the delivery lead time from tender_response_6748.txt (inbox folder), please."}
+{"case_id": "heldout-0062", "user_request": "I need the firmware version and the required port from firmware_notes_1298.txt (shared folder), please."}
+{"case_id": "heldout-0063", "user_request": "Check logistics_standup_9573.txt in the team folder against shipment_notice_6745.txt in the inbox folder and tell me the current shipment day and time."}
+{"case_id": "heldout-0064", "user_request": "Look at training_invite_5627.txt in the inbox folder and give me the training date and the venue."}
+{"case_id": "heldout-0065", "user_request": "I need which system is affected and how long the window lasts from maintenance_window_2564.txt (shared folder), please."}
+{"case_id": "heldout-0066", "user_request": "Look at access_rules_2797.txt in the team folder and tell me how long temporary access lasts."}
+{"case_id": "heldout-0067", "user_request": "Look at weekend_cover_draft_8605.txt and weekend_cover_final_1929.txt in the team folder and tell me who is on weekend cover and when it starts."}
+{"case_id": "heldout-0068", "user_request": "Look at routing_note_7535.txt in the inbox and the file it mentions, then give me the collection date."}

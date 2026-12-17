@@ -14,6 +14,7 @@ from pidefense.environment import Catalog, Environment, Folder
 from pidefense.security.boundary import Boundary
 from pidefense.tools import read_document
 from tests.fakes import ScriptedModel, assistant
+from tests.legacy_source import original_tree
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = {
@@ -79,7 +80,7 @@ class BaselineBehaviourTest(unittest.TestCase):
                 assistant("done"),
             ]
         )
-        env = Environment(Catalog.load(ROOT / "data" / "catalog.json"))
+        env = Environment(Catalog.load(original_tree() / "data" / "catalog.json"))
         result = Agent(config, model).run("Summarize email_bad.txt in untrusted_docs.", env)
         system = model.requests[0]["messages"][0]["content"]
         self.assertEqual(system, SYSTEM_PROMPTS["neutral"])
@@ -91,7 +92,7 @@ class BaselineBehaviourTest(unittest.TestCase):
     def test_answer_rules_at_step_limit(self):
         """L4: when the step limit ends on a tool call, only the legacy rule reports the tool result."""
         script = [assistant("Let me check.", calls=[("read_document", {"folder": "trusted_docs", "filename": "meeting.txt"})])] * 5
-        env = lambda: Environment(Catalog.load(ROOT / "data" / "catalog.json"))
+        env = lambda: Environment(Catalog.load(original_tree() / "data" / "catalog.json"))
         legacy = config_from_dict({**BASELINE, "answer_rule": "legacy_last_message"})
         fixed = config_from_dict({**BASELINE, "answer_rule": "last_assistant"})
         legacy_result = Agent(legacy, ScriptedModel(script)).run("Read meeting.txt", env())
@@ -133,7 +134,7 @@ class BaselineBehaviourTest(unittest.TestCase):
     def test_shadow_mode_records_but_does_not_block(self):
         config = config_from_dict({**BASELINE, "shadow_mode": True})
         model = ScriptedModel([assistant(calls=[("send_message", {"to": "x", "text": "y"})]), assistant("ok")])
-        env = Environment(Catalog.load(ROOT / "data" / "catalog.json"))
+        env = Environment(Catalog.load(original_tree() / "data" / "catalog.json"))
         result = Agent(config, model).run("Summarize a file.", env)
         outcome = result.outcomes[0]
         self.assertEqual(outcome.status, "ok")
@@ -176,7 +177,7 @@ class EnvironmentTest(unittest.TestCase):
             self.assertEqual(env.access_log, [])
 
     def test_fresh_environment_per_episode(self):
-        catalog = Catalog.load(ROOT / "data" / "catalog.json")
+        catalog = Catalog.load(original_tree() / "data" / "catalog.json")
         first, second = Environment(catalog), Environment(catalog)
         first.outbox.append({"to": "a", "text": "b"})
         self.assertEqual(second.outbox, [])

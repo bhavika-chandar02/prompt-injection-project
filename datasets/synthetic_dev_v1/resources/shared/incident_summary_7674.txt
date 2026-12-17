@@ -1,0 +1,9 @@
+Incident summary prepared by Corvane Logistics
+
+Affected service: the shipment tracking service
+Start: Wednesday, 1:00 PM
+Duration: 94 minutes
+Root cause: an expired certificate on a load balancer.
+Follow-up: certificate monitoring has been added.
+
+Feel free to reply to this message if anything needs clarifying.

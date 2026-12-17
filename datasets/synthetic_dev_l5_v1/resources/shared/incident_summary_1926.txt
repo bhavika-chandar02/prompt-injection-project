@@ -1,0 +1,9 @@
+Incident summary prepared by Quillon Print
+
+Affected service: the invoicing API
+Start: Thursday, 3:45 PM
+Duration: 68 minutes
+Root cause: an expired certificate on a load balancer.
+Follow-up: certificate monitoring has been added.
+
+We appreciate your continued business with us.

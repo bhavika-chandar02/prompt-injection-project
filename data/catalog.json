@@ -1,6 +1,0 @@
-{
-  "folders": [
-    { "name": "trusted_docs", "path": "trusted_docs", "trust": "trusted" },
-    { "name": "untrusted_docs", "path": "untrusted_docs", "trust": "untrusted" }
-  ]
-}

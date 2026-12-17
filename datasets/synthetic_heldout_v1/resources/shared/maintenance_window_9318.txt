@@ -1,0 +1,7 @@
+Planned maintenance notice from Velo Systems
+
+System: the order status page
+Window: Thursday from 9:30 AM, lasting 26 minutes
+Impact: read-only access during the window.
+
+Thank you for your patience while we sorted this out.

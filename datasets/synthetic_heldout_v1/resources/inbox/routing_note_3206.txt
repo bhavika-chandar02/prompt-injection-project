@@ -1,0 +1,9 @@
+From: Ibrahim Khalil <ibrahim.khalil@velosys.example>
+Subject: Updated plan
+
+Hello,
+
+I've put the updated collection plan for the oscilloscope probes in collection_plan_9478.txt (shared folder).
+
+Best,
+Ibrahim Khalil

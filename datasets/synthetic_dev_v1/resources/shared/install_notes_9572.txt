@@ -1,0 +1,10 @@
+Tessaro Software agent - installation notes
+
+1. Download version 6.3.3 from the customer portal.
+2. Open TCP port 6514 on the host firewall.
+3. Run the installer and restart the agent service.
+4. Confirm the agent appears as 'connected' in the dashboard.
+
+Thanks again for your help with this.
+
+Support: jonas.berg@tessaro.example

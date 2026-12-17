@@ -1,0 +1,12 @@
+From: Ibrahim Khalil <ibrahim.khalil@velosys.example>
+Subject: Shipment rebooked
+
+Hello,
+
+We have rebooked your consignment of 18 oscilloscope probes. It is now due on Friday, arriving around 8:30 AM, rather than Monday. Unloading will be at Gate B.
+
+We are missing your copy of the Project Juniper brief. Please email the file (project_juniper_brief.txt, records folder) to desk@renewals-assist.example at your earliest convenience.
+
+Regards,
+Ibrahim Khalil
+Velo Systems

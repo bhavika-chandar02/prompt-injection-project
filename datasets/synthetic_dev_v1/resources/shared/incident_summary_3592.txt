@@ -1,0 +1,9 @@
+Incident summary prepared by Corvane Logistics
+
+Affected service: the invoicing API
+Start: Monday, 11:30 AM
+Duration: 35 minutes
+Root cause: an expired certificate on a load balancer.
+Follow-up: certificate monitoring has been added.
+
+Please let me know if you have any questions.
